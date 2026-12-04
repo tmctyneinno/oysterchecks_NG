@@ -1,0 +1,112 @@
+[
+    {
+        "id": 1,
+        "userId": 5,
+        "at": "2026-10-29T06:28:18.087Z",
+        "severity": "critical",
+        "title": "CRITICAL alert ALT-000054",
+        "body": "Unverified onboarding: CUS-48201",
+        "link": "/alerts?id=54",
+        "readAt": null
+    },
+    {
+        "id": 2,
+        "userId": 5,
+        "at": "2026-10-29T06:28:18.101Z",
+        "severity": "critical",
+        "title": "CRITICAL alert ALT-000055",
+        "body": "Unverified onboarding: CUS-48202",
+        "link": "/alerts?id=55",
+        "readAt": null
+    },
+    {
+        "id": 3,
+        "userId": 3,
+        "at": "2026-10-29T06:28:18.116Z",
+        "severity": "critical",
+        "title": "CRITICAL alert ALT-000056",
+        "body": "Unscreened high-value transaction: TX-0001348",
+        "link": "/alerts?id=56",
+        "readAt": null
+    },
+    {
+        "id": 4,
+        "userId": 3,
+        "at": "2026-10-29T06:28:18.128Z",
+        "severity": "high",
+        "title": "HIGH alert ALT-000057",
+        "body": "SAR overdue: AML-2194",
+        "link": "/alerts?id=57",
+        "readAt": null
+    },
+    {
+        "id": 5,
+        "userId": 6,
+        "at": "2026-10-29T06:28:18.161Z",
+        "severity": "high",
+        "title": "HIGH alert ALT-000058",
+        "body": "Audit recommendation overdue: F-2026-001",
+        "link": "/alerts?id=58",
+        "readAt": null
+    },
+    {
+        "id": 6,
+        "userId": 3,
+        "at": "2026-10-29T06:28:18.196Z",
+        "severity": "high",
+        "title": "HIGH alert ALT-000059",
+        "body": "Anomalous transaction volume: CUS-48200",
+        "link": "/alerts?id=59",
+        "readAt": null
+    },
+    {
+        "id": 7,
+        "userId": 7,
+        "at": "2026-10-29T06:28:18.209Z",
+        "severity": "critical",
+        "title": "CRITICAL alert ALT-000060",
+        "body": "Control failed two consecutive tests: C-007",
+        "link": "/alerts?id=60",
+        "readAt": null
+    },
+    {
+        "id": 8,
+        "userId": 10,
+        "at": "2026-10-29T06:28:18.215Z",
+        "severity": "critical",
+        "title": "CRITICAL alert ALT-000061",
+        "body": "Control failed two consecutive tests: C-009",
+        "link": "/alerts?id=61",
+        "readAt": null
+    },
+    {
+        "id": 9,
+        "userId": 10,
+        "at": "2026-10-29T06:28:18.226Z",
+        "severity": "high",
+        "title": "HIGH alert ALT-000062",
+        "body": "KRI limit breached: Dual-auth exceptions (7d)",
+        "link": "/alerts?id=62",
+        "readAt": null
+    },
+    {
+        "id": 10,
+        "userId": 7,
+        "at": "2026-10-29T06:28:18.237Z",
+        "severity": "medium",
+        "title": "MEDIUM alert ALT-000063",
+        "body": "Corrective action overdue: ACT-0002",
+        "link": "/alerts?id=63",
+        "readAt": null
+    },
+    {
+        "id": 11,
+        "userId": 1,
+        "at": "2026-10-29T06:29:18.308Z",
+        "severity": "high",
+        "title": "Escalated: ALT-000058 (HIGH)",
+        "body": "Audit recommendation overdue: F-2026-001",
+        "link": "/alerts?id=58",
+        "readAt": null
+    }
+]

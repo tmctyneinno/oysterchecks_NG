@@ -1,0 +1,162 @@
+[
+    {
+        "id": 1,
+        "controlId": 1,
+        "businessUnit": "Retail Banking",
+        "period": "2026-10",
+        "dueAt": "2026-11-04T06:28:17.625Z",
+        "submittedAt": "2026-10-27T06:28:17.625Z",
+        "submittedById": 9,
+        "result": "effective",
+        "comment": null,
+        "control": {
+            "ref": "C-001",
+            "name": "Customer identity verification before account activation",
+            "effectiveness": "effective",
+            "frequency": "continuous"
+        },
+        "submittedByName": "Halima Bello",
+        "overdue": false,
+        "divergent": false
+    },
+    {
+        "id": 2,
+        "controlId": 2,
+        "businessUnit": "Payments",
+        "period": "2026-10",
+        "dueAt": "2026-11-04T06:28:17.625Z",
+        "submittedAt": null,
+        "submittedById": null,
+        "result": null,
+        "comment": null,
+        "control": {
+            "ref": "C-002",
+            "name": "Real-time sanctions screening of outbound payments",
+            "effectiveness": "effective",
+            "frequency": "continuous"
+        },
+        "submittedByName": null,
+        "overdue": false,
+        "divergent": false
+    },
+    {
+        "id": 3,
+        "controlId": 3,
+        "businessUnit": "Retail Banking",
+        "period": "2026-10",
+        "dueAt": "2026-11-04T06:28:17.625Z",
+        "submittedAt": null,
+        "submittedById": null,
+        "result": null,
+        "comment": null,
+        "control": {
+            "ref": "C-003",
+            "name": "SAR submission within regulatory timeframe",
+            "effectiveness": "partially_effective",
+            "frequency": "continuous"
+        },
+        "submittedByName": null,
+        "overdue": false,
+        "divergent": false
+    },
+    {
+        "id": 4,
+        "controlId": 5,
+        "businessUnit": "Retail Banking",
+        "period": "2026-10",
+        "dueAt": "2026-11-04T06:28:17.625Z",
+        "submittedAt": "2026-10-27T06:28:17.625Z",
+        "submittedById": 9,
+        "result": "partially_effective",
+        "comment": null,
+        "control": {
+            "ref": "C-005",
+            "name": "Periodic KYC refresh per risk schedule",
+            "effectiveness": "partially_effective",
+            "frequency": "daily"
+        },
+        "submittedByName": "Halima Bello",
+        "overdue": false,
+        "divergent": false
+    },
+    {
+        "id": 5,
+        "controlId": 9,
+        "businessUnit": "Payments",
+        "period": "2026-10",
+        "dueAt": "2026-11-04T06:28:17.625Z",
+        "submittedAt": null,
+        "submittedById": null,
+        "result": null,
+        "comment": null,
+        "control": {
+            "ref": "C-009",
+            "name": "Payment dual-authorisation above £50k",
+            "effectiveness": "ineffective",
+            "frequency": "continuous"
+        },
+        "submittedByName": null,
+        "overdue": false,
+        "divergent": false
+    },
+    {
+        "id": 6,
+        "controlId": 11,
+        "businessUnit": "Payments",
+        "period": "2026-10",
+        "dueAt": "2026-11-04T06:28:17.625Z",
+        "submittedAt": "2026-10-27T06:28:17.625Z",
+        "submittedById": 10,
+        "result": "partially_effective",
+        "comment": null,
+        "control": {
+            "ref": "C-011",
+            "name": "Transaction monitoring scenario tuning review",
+            "effectiveness": "partially_effective",
+            "frequency": "quarterly"
+        },
+        "submittedByName": "Olumide Fashola",
+        "overdue": false,
+        "divergent": false
+    },
+    {
+        "id": 7,
+        "controlId": 13,
+        "businessUnit": "Retail Banking",
+        "period": "2026-10",
+        "dueAt": "2026-11-03T06:28:17.625Z",
+        "submittedAt": null,
+        "submittedById": null,
+        "result": null,
+        "comment": null,
+        "control": {
+            "ref": "C-013",
+            "name": "Branch cash limit monitoring",
+            "effectiveness": "effective",
+            "frequency": "daily"
+        },
+        "submittedByName": null,
+        "overdue": false,
+        "divergent": false
+    },
+    {
+        "id": 8,
+        "controlId": 14,
+        "businessUnit": "Retail Banking",
+        "period": "2026-10",
+        "dueAt": "2026-11-03T06:28:17.625Z",
+        "submittedAt": null,
+        "submittedById": null,
+        "result": null,
+        "comment": null,
+        "control": {
+            "ref": "C-014",
+            "name": "Complaints root-cause review",
+            "effectiveness": "not_tested",
+            "frequency": "monthly"
+        },
+        "submittedByName": null,
+        "overdue": false,
+        "divergent": false
+    }
+]

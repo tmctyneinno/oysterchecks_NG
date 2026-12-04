@@ -1,0 +1,1068 @@
+[
+    {
+        "id": 1,
+        "ref": "C-001",
+        "name": "Customer identity verification before account activation",
+        "description": "Customer identity verification before account activation. Owned by Retail Banking.",
+        "ownerId": 9,
+        "businessUnit": "Retail Banking",
+        "type": "preventive",
+        "frequency": "continuous",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "effective",
+        "ccmRuleId": "CCM-001",
+        "lastTestedAt": "2026-10-28T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Halima Bello",
+        "rule": {
+            "id": "CCM-001",
+            "state": "fail",
+            "name": "Unverified onboarding"
+        },
+        "recentTests": [
+            {
+                "id": 6,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 5,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 4,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 3,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 2,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 1,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 100,
+        "riskIds": [],
+        "assuranceCount": 3
+    },
+    {
+        "id": 2,
+        "ref": "C-002",
+        "name": "Real-time sanctions screening of outbound payments",
+        "description": "Real-time sanctions screening of outbound payments. Owned by Payments.",
+        "ownerId": 10,
+        "businessUnit": "Payments",
+        "type": "preventive",
+        "frequency": "continuous",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "effective",
+        "ccmRuleId": "CCM-002",
+        "lastTestedAt": "2026-10-27T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Olumide Fashola",
+        "rule": {
+            "id": "CCM-002",
+            "state": "fail",
+            "name": "Unscreened high-value transaction"
+        },
+        "recentTests": [
+            {
+                "id": 12,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 11,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 10,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 9,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 8,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 7,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 100,
+        "riskIds": [
+            1,
+            2
+        ],
+        "assuranceCount": 4
+    },
+    {
+        "id": 3,
+        "ref": "C-003",
+        "name": "SAR submission within regulatory timeframe",
+        "description": "SAR submission within regulatory timeframe. Owned by Retail Banking.",
+        "ownerId": 3,
+        "businessUnit": "Retail Banking",
+        "type": "corrective",
+        "frequency": "continuous",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "partially_effective",
+        "ccmRuleId": "CCM-003",
+        "lastTestedAt": "2026-10-26T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Funmilayo Adeyemi",
+        "rule": {
+            "id": "CCM-003",
+            "state": "fail",
+            "name": "SAR overdue"
+        },
+        "recentTests": [
+            {
+                "id": 18,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 17,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "fail",
+                "method": "automated",
+                "notes": "Test exception: sample failed control criteria"
+            },
+            {
+                "id": 16,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 15,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 14,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 13,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 83,
+        "riskIds": [
+            6
+        ],
+        "assuranceCount": 3
+    },
+    {
+        "id": 4,
+        "ref": "C-004",
+        "name": "Enhanced due diligence for high-risk customers",
+        "description": "Enhanced due diligence for high-risk customers. Owned by Corporate Banking.",
+        "ownerId": 5,
+        "businessUnit": "Corporate Banking",
+        "type": "preventive",
+        "frequency": "continuous",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "effective",
+        "ccmRuleId": "CCM-004",
+        "lastTestedAt": "2026-10-25T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Grace Ibekwe",
+        "rule": {
+            "id": "CCM-004",
+            "state": "pass",
+            "name": "EDD incomplete for high-risk customer"
+        },
+        "recentTests": [
+            {
+                "id": 24,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 23,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 22,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 21,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 20,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 19,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 100,
+        "riskIds": [],
+        "assuranceCount": 2
+    },
+    {
+        "id": 5,
+        "ref": "C-005",
+        "name": "Periodic KYC refresh per risk schedule",
+        "description": "Periodic KYC refresh per risk schedule. Owned by Retail Banking.",
+        "ownerId": 5,
+        "businessUnit": "Retail Banking",
+        "type": "detective",
+        "frequency": "daily",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "partially_effective",
+        "ccmRuleId": "CCM-005",
+        "lastTestedAt": "2026-10-24T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Grace Ibekwe",
+        "rule": {
+            "id": "CCM-005",
+            "state": "warn",
+            "name": "KYC refresh overdue"
+        },
+        "recentTests": [
+            {
+                "id": 30,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 29,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "fail",
+                "method": "automated",
+                "notes": "Test exception: sample failed control criteria"
+            },
+            {
+                "id": 28,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 27,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 26,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 25,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 83,
+        "riskIds": [],
+        "assuranceCount": 2
+    },
+    {
+        "id": 6,
+        "ref": "C-006",
+        "name": "Pre-employment vetting before system access",
+        "description": "Pre-employment vetting before system access. Owned by People.",
+        "ownerId": 8,
+        "businessUnit": "People",
+        "type": "preventive",
+        "frequency": "continuous",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "effective",
+        "ccmRuleId": "CCM-006",
+        "lastTestedAt": "2026-10-28T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Ibrahim Musa",
+        "rule": {
+            "id": "CCM-006",
+            "state": "pass",
+            "name": "New starter without vetting"
+        },
+        "recentTests": [
+            {
+                "id": 36,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 35,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 34,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 33,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 32,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 31,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 100,
+        "riskIds": [
+            8
+        ],
+        "assuranceCount": 0
+    },
+    {
+        "id": 7,
+        "ref": "C-007",
+        "name": "Quarterly privileged access review",
+        "description": "Quarterly privileged access review. Owned by Technology.",
+        "ownerId": 7,
+        "businessUnit": "Technology",
+        "type": "detective",
+        "frequency": "quarterly",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "ineffective",
+        "ccmRuleId": "CCM-007",
+        "lastTestedAt": "2026-10-27T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Ngozi Nwosu",
+        "rule": {
+            "id": "CCM-007",
+            "state": "pass",
+            "name": "Privileged access not reviewed"
+        },
+        "recentTests": [
+            {
+                "id": 42,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "fail",
+                "method": "automated",
+                "notes": "Test exception: sample failed control criteria"
+            },
+            {
+                "id": 41,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "fail",
+                "method": "automated",
+                "notes": "Test exception: sample failed control criteria"
+            },
+            {
+                "id": 40,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 39,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 38,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 37,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 67,
+        "riskIds": [
+            4
+        ],
+        "assuranceCount": 2
+    },
+    {
+        "id": 8,
+        "ref": "C-008",
+        "name": "Regulatory return submission by deadline",
+        "description": "Regulatory return submission by deadline. Owned by Operations.",
+        "ownerId": 2,
+        "businessUnit": "Operations",
+        "type": "preventive",
+        "frequency": "continuous",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "effective",
+        "ccmRuleId": "CCM-008",
+        "lastTestedAt": "2026-10-26T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Daniel Okafor",
+        "rule": {
+            "id": "CCM-008",
+            "state": "pass",
+            "name": "Regulatory return due"
+        },
+        "recentTests": [
+            {
+                "id": 48,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 47,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 46,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 45,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 44,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 43,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 100,
+        "riskIds": [
+            5
+        ],
+        "assuranceCount": 1
+    },
+    {
+        "id": 9,
+        "ref": "C-009",
+        "name": "Payment dual-authorisation above £50k",
+        "description": "Payment dual-authorisation above £50k. Owned by Payments.",
+        "ownerId": 10,
+        "businessUnit": "Payments",
+        "type": "preventive",
+        "frequency": "continuous",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "ineffective",
+        "ccmRuleId": "CCM-012",
+        "lastTestedAt": "2026-10-25T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Olumide Fashola",
+        "rule": {
+            "id": "CCM-012",
+            "state": "fail",
+            "name": "Control failed twice in a row"
+        },
+        "recentTests": [
+            {
+                "id": 54,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "fail",
+                "method": "automated",
+                "notes": "Test exception: sample failed control criteria"
+            },
+            {
+                "id": 53,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "fail",
+                "method": "automated",
+                "notes": "Test exception: sample failed control criteria"
+            },
+            {
+                "id": 52,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 51,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 50,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 49,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 67,
+        "riskIds": [
+            10
+        ],
+        "assuranceCount": 2
+    },
+    {
+        "id": 10,
+        "ref": "C-010",
+        "name": "Daily nostro reconciliation",
+        "description": "Daily nostro reconciliation. Owned by Operations.",
+        "ownerId": 10,
+        "businessUnit": "Operations",
+        "type": "detective",
+        "frequency": "daily",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "effective",
+        "ccmRuleId": "CCM-012",
+        "lastTestedAt": "2026-10-24T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Olumide Fashola",
+        "rule": {
+            "id": "CCM-012",
+            "state": "fail",
+            "name": "Control failed twice in a row"
+        },
+        "recentTests": [
+            {
+                "id": 60,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 59,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 58,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 57,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 56,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 55,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 100,
+        "riskIds": [
+            10
+        ],
+        "assuranceCount": 3
+    },
+    {
+        "id": 11,
+        "ref": "C-011",
+        "name": "Transaction monitoring scenario tuning review",
+        "description": "Transaction monitoring scenario tuning review. Owned by Payments.",
+        "ownerId": 3,
+        "businessUnit": "Payments",
+        "type": "detective",
+        "frequency": "quarterly",
+        "automated": false,
+        "keyControl": true,
+        "effectiveness": "partially_effective",
+        "ccmRuleId": null,
+        "lastTestedAt": "2026-10-28T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Funmilayo Adeyemi",
+        "rule": null,
+        "recentTests": [
+            {
+                "id": 66,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "manual",
+                "notes": null
+            },
+            {
+                "id": 65,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "fail",
+                "method": "manual",
+                "notes": "Test exception: sample failed control criteria"
+            },
+            {
+                "id": 64,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "manual",
+                "notes": null
+            },
+            {
+                "id": 63,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "manual",
+                "notes": null
+            },
+            {
+                "id": 62,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "manual",
+                "notes": null
+            },
+            {
+                "id": 61,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "manual",
+                "notes": null
+            }
+        ],
+        "passRate": 83,
+        "riskIds": [
+            1
+        ],
+        "assuranceCount": 0
+    },
+    {
+        "id": 12,
+        "ref": "C-012",
+        "name": "Change management approval for production releases",
+        "description": "Change management approval for production releases. Owned by Technology.",
+        "ownerId": 7,
+        "businessUnit": "Technology",
+        "type": "preventive",
+        "frequency": "continuous",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "effective",
+        "ccmRuleId": "CCM-012",
+        "lastTestedAt": "2026-10-27T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Ngozi Nwosu",
+        "rule": {
+            "id": "CCM-012",
+            "state": "fail",
+            "name": "Control failed twice in a row"
+        },
+        "recentTests": [
+            {
+                "id": 72,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 71,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 70,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 69,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 68,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 67,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 100,
+        "riskIds": [
+            12
+        ],
+        "assuranceCount": 1
+    },
+    {
+        "id": 13,
+        "ref": "C-013",
+        "name": "Branch cash limit monitoring",
+        "description": "Branch cash limit monitoring. Owned by Retail Banking.",
+        "ownerId": 9,
+        "businessUnit": "Retail Banking",
+        "type": "detective",
+        "frequency": "daily",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "effective",
+        "ccmRuleId": null,
+        "lastTestedAt": "2026-10-26T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Halima Bello",
+        "rule": null,
+        "recentTests": [
+            {
+                "id": 78,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 77,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 76,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 75,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 74,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 73,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 100,
+        "riskIds": [],
+        "assuranceCount": 1
+    },
+    {
+        "id": 14,
+        "ref": "C-014",
+        "name": "Complaints root-cause review",
+        "description": "Complaints root-cause review. Owned by Retail Banking.",
+        "ownerId": 9,
+        "businessUnit": "Retail Banking",
+        "type": "corrective",
+        "frequency": "monthly",
+        "automated": false,
+        "keyControl": true,
+        "effectiveness": "not_tested",
+        "ccmRuleId": null,
+        "lastTestedAt": "2026-10-25T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Halima Bello",
+        "rule": null,
+        "recentTests": [],
+        "passRate": null,
+        "riskIds": [
+            13
+        ],
+        "assuranceCount": 2
+    },
+    {
+        "id": 15,
+        "ref": "C-015",
+        "name": "Supplier due diligence before contract award",
+        "description": "Supplier due diligence before contract award. Owned by Operations.",
+        "ownerId": 2,
+        "businessUnit": "Operations",
+        "type": "preventive",
+        "frequency": "continuous",
+        "automated": false,
+        "keyControl": true,
+        "effectiveness": "partially_effective",
+        "ccmRuleId": null,
+        "lastTestedAt": "2026-10-24T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Daniel Okafor",
+        "rule": null,
+        "recentTests": [
+            {
+                "id": 84,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "manual",
+                "notes": null
+            },
+            {
+                "id": 83,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "fail",
+                "method": "manual",
+                "notes": "Test exception: sample failed control criteria"
+            },
+            {
+                "id": 82,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "manual",
+                "notes": null
+            },
+            {
+                "id": 81,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "manual",
+                "notes": null
+            },
+            {
+                "id": 80,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "manual",
+                "notes": null
+            },
+            {
+                "id": 79,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "manual",
+                "notes": null
+            }
+        ],
+        "passRate": 83,
+        "riskIds": [
+            7
+        ],
+        "assuranceCount": 1
+    },
+    {
+        "id": 16,
+        "ref": "C-016",
+        "name": "Data loss prevention on outbound email",
+        "description": "Data loss prevention on outbound email. Owned by Technology.",
+        "ownerId": 7,
+        "businessUnit": "Technology",
+        "type": "preventive",
+        "frequency": "continuous",
+        "automated": true,
+        "keyControl": true,
+        "effectiveness": "effective",
+        "ccmRuleId": null,
+        "lastTestedAt": "2026-10-28T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Ngozi Nwosu",
+        "rule": null,
+        "recentTests": [
+            {
+                "id": 90,
+                "at": "2026-10-24T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 89,
+                "at": "2026-10-20T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 88,
+                "at": "2026-10-16T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 87,
+                "at": "2026-10-12T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 86,
+                "at": "2026-10-08T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            },
+            {
+                "id": 85,
+                "at": "2026-10-04T23:16:17.625Z",
+                "result": "pass",
+                "method": "automated",
+                "notes": null
+            }
+        ],
+        "passRate": 100,
+        "riskIds": [
+            3
+        ],
+        "assuranceCount": 1
+    }
+]

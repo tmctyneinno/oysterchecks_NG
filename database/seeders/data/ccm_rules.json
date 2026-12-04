@@ -1,0 +1,363 @@
+[
+    {
+        "id": "CCM-001",
+        "name": "Unverified onboarding",
+        "description": "Customer record created; no verified KYC after 24 hours",
+        "evaluator": "unverified_onboarding",
+        "params": {
+            "hours": 24
+        },
+        "severity": "critical",
+        "sla": {
+            "type": "minutes",
+            "minutes": 120
+        },
+        "escalationPath": [
+            "COMPLIANCE",
+            "MLRO",
+            "CCO",
+            "CRO"
+        ],
+        "module": "AML / KYC",
+        "dataSource": "CRM (Salesforce)",
+        "enabled": true,
+        "state": "fail",
+        "lastRunAt": "2026-10-29T06:29:18.253Z",
+        "lastBreaches": 2,
+        "lastWarnings": 1,
+        "slaLabel": "2 hours",
+        "escalationLabel": "Compliance → MLRO → CCO → CRO",
+        "openAlerts": 2,
+        "evaluatorLabel": "Unverified onboarding (KYC age)"
+    },
+    {
+        "id": "CCM-002",
+        "name": "Unscreened high-value transaction",
+        "description": "Transaction above threshold; no sanctions screening result",
+        "evaluator": "unscreened_high_value",
+        "params": {
+            "threshold": 10000,
+            "graceMinutes": 5
+        },
+        "severity": "critical",
+        "sla": {
+            "type": "minutes",
+            "minutes": 30
+        },
+        "escalationPath": [
+            "MLRO",
+            "CCO"
+        ],
+        "module": "Transaction Monitoring",
+        "dataSource": "Core Banking (Kafka)",
+        "enabled": true,
+        "state": "fail",
+        "lastRunAt": "2026-10-29T06:29:18.253Z",
+        "lastBreaches": 1,
+        "lastWarnings": 0,
+        "slaLabel": "30 minutes",
+        "escalationLabel": "MLRO → CCO",
+        "openAlerts": 1,
+        "evaluatorLabel": "Unscreened high-value transaction"
+    },
+    {
+        "id": "CCM-003",
+        "name": "SAR overdue",
+        "description": "SAR decision recorded >7 days ago; no NCA submission",
+        "evaluator": "sar_overdue",
+        "params": {
+            "days": 7,
+            "warnDays": 5
+        },
+        "severity": "high",
+        "sla": {
+            "type": "end_of_day"
+        },
+        "escalationPath": [
+            "MLRO",
+            "CCO",
+            "LEGAL"
+        ],
+        "module": "AML / SAR",
+        "dataSource": "AML case management",
+        "enabled": true,
+        "state": "fail",
+        "lastRunAt": "2026-10-29T06:29:18.253Z",
+        "lastBreaches": 1,
+        "lastWarnings": 1,
+        "slaLabel": "Same day",
+        "escalationLabel": "MLRO → CCO → Legal",
+        "openAlerts": 1,
+        "evaluatorLabel": "SAR not submitted after decision"
+    },
+    {
+        "id": "CCM-004",
+        "name": "EDD incomplete for high-risk customer",
+        "description": "High-risk flag present; EDD not completed within 10 days",
+        "evaluator": "edd_incomplete",
+        "params": {
+            "days": 10
+        },
+        "severity": "high",
+        "sla": {
+            "type": "minutes",
+            "minutes": 240
+        },
+        "escalationPath": [
+            "COMPLIANCE",
+            "MLRO"
+        ],
+        "module": "AML / KYC",
+        "dataSource": "CRM (Salesforce)",
+        "enabled": true,
+        "state": "pass",
+        "lastRunAt": "2026-10-29T06:29:18.253Z",
+        "lastBreaches": 0,
+        "lastWarnings": 0,
+        "slaLabel": "4 hours",
+        "escalationLabel": "Compliance → MLRO",
+        "openAlerts": 0,
+        "evaluatorLabel": "EDD incomplete for high-risk customer"
+    },
+    {
+        "id": "CCM-005",
+        "name": "KYC refresh overdue",
+        "description": "KYC record exceeds age limit per risk-based schedule (36/12/6 months)",
+        "evaluator": "kyc_expired",
+        "params": {
+            "standardMonths": 36,
+            "enhancedMonths": 12,
+            "highMonths": 6,
+            "warnDays": 30
+        },
+        "severity": "medium",
+        "sla": {
+            "type": "business_days",
+            "days": 5
+        },
+        "escalationPath": [
+            "COMPLIANCE"
+        ],
+        "module": "AML / KYC",
+        "dataSource": "CRM (Salesforce)",
+        "enabled": true,
+        "state": "warn",
+        "lastRunAt": "2026-10-29T06:29:18.253Z",
+        "lastBreaches": 0,
+        "lastWarnings": 2,
+        "slaLabel": "5 business days",
+        "escalationLabel": "Compliance",
+        "openAlerts": 0,
+        "evaluatorLabel": "KYC refresh overdue (risk-based)"
+    },
+    {
+        "id": "CCM-006",
+        "name": "New starter without vetting",
+        "description": "Employee start date within 3 days; no cleared vetting",
+        "evaluator": "new_starter_vetting",
+        "params": {
+            "days": 3,
+            "warnDays": 10
+        },
+        "severity": "high",
+        "sla": {
+            "type": "minutes",
+            "minutes": 1440
+        },
+        "escalationPath": [
+            "HR",
+            "CISO",
+            "CRO"
+        ],
+        "module": "Workforce Vetting",
+        "dataSource": "HR (Workday)",
+        "enabled": true,
+        "state": "pass",
+        "lastRunAt": "2026-10-29T06:29:18.253Z",
+        "lastBreaches": 0,
+        "lastWarnings": 0,
+        "slaLabel": "24 hours",
+        "escalationLabel": "HR → CISO → CRO",
+        "openAlerts": 0,
+        "evaluatorLabel": "New starter without vetting clearance"
+    },
+    {
+        "id": "CCM-007",
+        "name": "Privileged access not reviewed",
+        "description": "Privileged access not reviewed for >90 days",
+        "evaluator": "privileged_access_review",
+        "params": {
+            "days": 90,
+            "warnDays": 14
+        },
+        "severity": "medium",
+        "sla": {
+            "type": "business_days",
+            "days": 5
+        },
+        "escalationPath": [
+            "CISO",
+            "CTO"
+        ],
+        "module": "IAM / Security",
+        "dataSource": "Active Directory (Graph API)",
+        "enabled": true,
+        "state": "pass",
+        "lastRunAt": "2026-10-29T06:29:18.253Z",
+        "lastBreaches": 0,
+        "lastWarnings": 0,
+        "slaLabel": "5 business days",
+        "escalationLabel": "CISO → CTO",
+        "openAlerts": 0,
+        "evaluatorLabel": "Privileged access review age"
+    },
+    {
+        "id": "CCM-008",
+        "name": "Regulatory return due",
+        "description": "Regulatory report due in T-3 days; submission not confirmed",
+        "evaluator": "reg_report_deadline",
+        "params": {
+            "days": 3,
+            "warnDays": 7
+        },
+        "severity": "high",
+        "sla": {
+            "type": "before_entity_due",
+            "minutes": 1440
+        },
+        "escalationPath": [
+            "COMPLIANCE",
+            "CCO"
+        ],
+        "module": "Regulatory Reporting",
+        "dataSource": "Regulatory calendar",
+        "enabled": true,
+        "state": "pass",
+        "lastRunAt": "2026-10-29T06:29:18.253Z",
+        "lastBreaches": 0,
+        "lastWarnings": 0,
+        "slaLabel": "T-1 day",
+        "escalationLabel": "Compliance → CCO",
+        "openAlerts": 0,
+        "evaluatorLabel": "Regulatory report deadline"
+    },
+    {
+        "id": "CCM-009",
+        "name": "Self-assessment overdue",
+        "description": "Control self-assessment not completed by due date",
+        "evaluator": "csa_overdue",
+        "params": {
+            "warnDays": 3
+        },
+        "severity": "medium",
+        "sla": {
+            "type": "business_days",
+            "days": 3
+        },
+        "escalationPath": [
+            "BU_MANAGER",
+            "CCO"
+        ],
+        "module": "Combined Assurance",
+        "dataSource": "CSA portal",
+        "enabled": true,
+        "state": "pass",
+        "lastRunAt": "2026-10-29T06:29:18.253Z",
+        "lastBreaches": 0,
+        "lastWarnings": 0,
+        "slaLabel": "3 business days",
+        "escalationLabel": "1st line manager → CCO",
+        "openAlerts": 0,
+        "evaluatorLabel": "Control self-assessment overdue"
+    },
+    {
+        "id": "CCM-010",
+        "name": "Audit recommendation overdue",
+        "description": "Recommendation past due date; no closure evidence",
+        "evaluator": "audit_rec_overdue",
+        "params": {
+            "warnDays": 7
+        },
+        "severity": "high",
+        "sla": {
+            "type": "immediate"
+        },
+        "escalationPath": [
+            "HEAD_OF_AUDIT",
+            "CRO",
+            "BOARD_AUDIT_COMMITTEE"
+        ],
+        "module": "Internal Audit",
+        "dataSource": "Audit management system",
+        "enabled": true,
+        "state": "fail",
+        "lastRunAt": "2026-10-29T06:29:18.253Z",
+        "lastBreaches": 1,
+        "lastWarnings": 1,
+        "slaLabel": "Immediate",
+        "escalationLabel": "Head of Audit → CRO → Board Audit Committee",
+        "openAlerts": 1,
+        "evaluatorLabel": "Audit recommendation overdue"
+    },
+    {
+        "id": "CCM-011",
+        "name": "Unusual transaction volume",
+        "description": "Customer 24h volume >3 standard deviations above 90-day average",
+        "evaluator": "anomalous_volume",
+        "params": {
+            "sigma": 3,
+            "baselineDays": 90,
+            "minBaselineDays": 10
+        },
+        "severity": "high",
+        "sla": {
+            "type": "minutes",
+            "minutes": 120
+        },
+        "escalationPath": [
+            "MLRO"
+        ],
+        "module": "Transaction Monitoring",
+        "dataSource": "Core Banking (Kafka)",
+        "enabled": true,
+        "state": "fail",
+        "lastRunAt": "2026-10-29T06:29:18.253Z",
+        "lastBreaches": 1,
+        "lastWarnings": 0,
+        "slaLabel": "2 hours",
+        "escalationLabel": "MLRO",
+        "openAlerts": 1,
+        "evaluatorLabel": "Anomalous transaction volume"
+    },
+    {
+        "id": "CCM-012",
+        "name": "Control failed twice in a row",
+        "description": "Same control fails automated test twice within 30 days",
+        "evaluator": "control_double_fail",
+        "params": {
+            "days": 30
+        },
+        "severity": "critical",
+        "sla": {
+            "type": "minutes",
+            "minutes": 240
+        },
+        "escalationPath": [
+            "CONTROL_OWNER",
+            "CCO",
+            "CRO",
+            "STEERING_COMMITTEE"
+        ],
+        "module": "Controls Library",
+        "dataSource": "Automated control testing",
+        "enabled": true,
+        "state": "fail",
+        "lastRunAt": "2026-10-29T06:29:18.253Z",
+        "lastBreaches": 2,
+        "lastWarnings": 0,
+        "slaLabel": "4 hours",
+        "escalationLabel": "Control owner → CCO → CRO → Steering Committee",
+        "openAlerts": 2,
+        "evaluatorLabel": "Consecutive control test failures"
+    }
+]

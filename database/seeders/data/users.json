@@ -1,0 +1,86 @@
+[
+    {
+        "id": 1,
+        "name": "Adaeze Okonkwo",
+        "email": "cro@oysterchecks.demo",
+        "role": "CRO",
+        "businessUnit": null
+    },
+    {
+        "id": 2,
+        "name": "Daniel Okafor",
+        "email": "cco@oysterchecks.demo",
+        "role": "CCO",
+        "businessUnit": null
+    },
+    {
+        "id": 3,
+        "name": "Funmilayo Adeyemi",
+        "email": "mlro@oysterchecks.demo",
+        "role": "MLRO",
+        "businessUnit": null
+    },
+    {
+        "id": 4,
+        "name": "Chinedu Eze",
+        "email": "analyst@oysterchecks.demo",
+        "role": "AML_ANALYST",
+        "businessUnit": null
+    },
+    {
+        "id": 5,
+        "name": "Grace Ibekwe",
+        "email": "compliance@oysterchecks.demo",
+        "role": "COMPLIANCE_OFFICER",
+        "businessUnit": null
+    },
+    {
+        "id": 6,
+        "name": "Tunde Bakare",
+        "email": "audit@oysterchecks.demo",
+        "role": "AUDIT",
+        "businessUnit": null
+    },
+    {
+        "id": 7,
+        "name": "Ngozi Nwosu",
+        "email": "ciso@oysterchecks.demo",
+        "role": "CISO",
+        "businessUnit": null
+    },
+    {
+        "id": 8,
+        "name": "Ibrahim Musa",
+        "email": "hr@oysterchecks.demo",
+        "role": "HR",
+        "businessUnit": null
+    },
+    {
+        "id": 9,
+        "name": "Halima Bello",
+        "email": "retail.manager@oysterchecks.demo",
+        "role": "BU_MANAGER",
+        "businessUnit": "Retail Banking"
+    },
+    {
+        "id": 10,
+        "name": "Olumide Fashola",
+        "email": "payments.manager@oysterchecks.demo",
+        "role": "BU_MANAGER",
+        "businessUnit": "Payments"
+    },
+    {
+        "id": 11,
+        "name": "Emeka Obi",
+        "email": "board@oysterchecks.demo",
+        "role": "BOARD",
+        "businessUnit": null
+    },
+    {
+        "id": 12,
+        "name": "Platform Administrator",
+        "email": "admin@oysterchecks.demo",
+        "role": "ADMIN",
+        "businessUnit": null
+    }
+]

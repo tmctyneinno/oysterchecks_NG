@@ -1,0 +1,82 @@
+[
+    {
+        "id": 1,
+        "policyId": 1,
+        "version": 4,
+        "status": "approved",
+        "note": "Imported at platform go-live",
+        "actorId": 3,
+        "at": "2026-04-12T06:28:17.625Z",
+        "actorName": "Funmilayo Adeyemi"
+    },
+    {
+        "id": 2,
+        "policyId": 2,
+        "version": 3,
+        "status": "approved",
+        "note": "Imported at platform go-live",
+        "actorId": 3,
+        "at": "2026-04-12T06:28:17.625Z",
+        "actorName": "Funmilayo Adeyemi"
+    },
+    {
+        "id": 3,
+        "policyId": 3,
+        "version": 6,
+        "status": "approved",
+        "note": "Imported at platform go-live",
+        "actorId": 7,
+        "at": "2026-04-12T06:28:17.625Z",
+        "actorName": "Ngozi Nwosu"
+    },
+    {
+        "id": 4,
+        "policyId": 4,
+        "version": 3,
+        "status": "in_review",
+        "note": "Imported at platform go-live",
+        "actorId": 2,
+        "at": "2026-04-12T06:28:17.625Z",
+        "actorName": "Daniel Okafor"
+    },
+    {
+        "id": 5,
+        "policyId": 5,
+        "version": 2,
+        "status": "approved",
+        "note": "Imported at platform go-live",
+        "actorId": 2,
+        "at": "2026-04-12T06:28:17.625Z",
+        "actorName": "Daniel Okafor"
+    },
+    {
+        "id": 6,
+        "policyId": 6,
+        "version": 2,
+        "status": "approved",
+        "note": "Imported at platform go-live",
+        "actorId": 1,
+        "at": "2026-04-12T06:28:17.625Z",
+        "actorName": "Adaeze Okonkwo"
+    },
+    {
+        "id": 7,
+        "policyId": 7,
+        "version": 1,
+        "status": "draft",
+        "note": "Imported at platform go-live",
+        "actorId": 1,
+        "at": "2026-04-12T06:28:17.625Z",
+        "actorName": "Adaeze Okonkwo"
+    },
+    {
+        "id": 8,
+        "policyId": 8,
+        "version": 2,
+        "status": "approved",
+        "note": "Imported at platform go-live",
+        "actorId": 8,
+        "at": "2026-04-12T06:28:17.625Z",
+        "actorName": "Ibrahim Musa"
+    }
+]

@@ -1,0 +1,210 @@
+[
+    {
+        "id": 1,
+        "line": 1,
+        "provider": "management",
+        "title": "Monthly self-assessment: Retail Banking key controls",
+        "activityType": "csa",
+        "plannedStart": "2026-10-09T06:28:17.625Z",
+        "plannedEnd": "2026-11-03T06:28:17.625Z",
+        "status": "in_progress",
+        "rating": null,
+        "ownerId": 9,
+        "ownerName": "Halima Bello",
+        "controlIds": [
+            1,
+            5,
+            13,
+            14
+        ]
+    },
+    {
+        "id": 2,
+        "line": 1,
+        "provider": "management",
+        "title": "Monthly self-assessment: Payments key controls",
+        "activityType": "csa",
+        "plannedStart": "2026-10-09T06:28:17.625Z",
+        "plannedEnd": "2026-11-03T06:28:17.625Z",
+        "status": "in_progress",
+        "rating": null,
+        "ownerId": 9,
+        "ownerName": "Halima Bello",
+        "controlIds": [
+            2,
+            9,
+            10
+        ]
+    },
+    {
+        "id": 3,
+        "line": 1,
+        "provider": "management",
+        "title": "Quarterly access recertification",
+        "activityType": "review",
+        "plannedStart": "2026-08-30T06:28:17.625Z",
+        "plannedEnd": "2026-09-29T06:28:17.625Z",
+        "status": "complete",
+        "rating": "needs_improvement",
+        "ownerId": 9,
+        "ownerName": "Halima Bello",
+        "controlIds": [
+            7
+        ]
+    },
+    {
+        "id": 4,
+        "line": 2,
+        "provider": "compliance",
+        "title": "AML monitoring programme quarterly review",
+        "activityType": "monitoring",
+        "plannedStart": "2026-09-14T06:28:17.625Z",
+        "plannedEnd": "2026-11-13T06:28:17.625Z",
+        "status": "in_progress",
+        "rating": null,
+        "ownerId": 5,
+        "ownerName": "Grace Ibekwe",
+        "controlIds": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ]
+    },
+    {
+        "id": 5,
+        "line": 2,
+        "provider": "compliance",
+        "title": "Regulatory reporting accuracy testing",
+        "activityType": "testing",
+        "plannedStart": "2026-07-31T06:28:17.625Z",
+        "plannedEnd": "2026-08-30T06:28:17.625Z",
+        "status": "complete",
+        "rating": "satisfactory",
+        "ownerId": 5,
+        "ownerName": "Grace Ibekwe",
+        "controlIds": [
+            8
+        ]
+    },
+    {
+        "id": 6,
+        "line": 2,
+        "provider": "risk",
+        "title": "Operational risk review: payments",
+        "activityType": "review",
+        "plannedStart": "2026-09-29T06:28:17.625Z",
+        "plannedEnd": "2026-11-08T06:28:17.625Z",
+        "status": "in_progress",
+        "rating": null,
+        "ownerId": 5,
+        "ownerName": "Grace Ibekwe",
+        "controlIds": [
+            9,
+            10
+        ]
+    },
+    {
+        "id": 7,
+        "line": 2,
+        "provider": "compliance",
+        "title": "Consumer Duty outcomes testing",
+        "activityType": "testing",
+        "plannedStart": "2026-11-08T06:28:17.625Z",
+        "plannedEnd": "2026-12-08T06:28:17.625Z",
+        "status": "planned",
+        "rating": null,
+        "ownerId": 5,
+        "ownerName": "Grace Ibekwe",
+        "controlIds": [
+            14
+        ]
+    },
+    {
+        "id": 8,
+        "line": 3,
+        "provider": "internal_audit",
+        "title": "Financial crime framework audit",
+        "activityType": "audit",
+        "plannedStart": "2026-08-15T06:28:17.625Z",
+        "plannedEnd": "2026-09-19T06:28:17.625Z",
+        "status": "complete",
+        "rating": "needs_improvement",
+        "ownerId": 6,
+        "ownerName": "Tunde Bakare",
+        "controlIds": [
+            1,
+            2,
+            3,
+            4
+        ]
+    },
+    {
+        "id": 9,
+        "line": 3,
+        "provider": "internal_audit",
+        "title": "IT general controls audit",
+        "activityType": "audit",
+        "plannedStart": "2026-10-14T06:28:17.625Z",
+        "plannedEnd": "2026-11-18T06:28:17.625Z",
+        "status": "in_progress",
+        "rating": null,
+        "ownerId": 6,
+        "ownerName": "Tunde Bakare",
+        "controlIds": [
+            7,
+            12,
+            16
+        ]
+    },
+    {
+        "id": 10,
+        "line": 3,
+        "provider": "internal_audit",
+        "title": "Third-party risk management audit",
+        "activityType": "audit",
+        "plannedStart": "2026-11-28T06:28:17.625Z",
+        "plannedEnd": "2026-12-28T06:28:17.625Z",
+        "status": "planned",
+        "rating": null,
+        "ownerId": 6,
+        "ownerName": "Tunde Bakare",
+        "controlIds": [
+            15
+        ]
+    },
+    {
+        "id": 11,
+        "line": 3,
+        "provider": "external_audit",
+        "title": "Statutory audit: controls reliance testing",
+        "activityType": "audit",
+        "plannedStart": "2026-07-01T06:28:17.625Z",
+        "plannedEnd": "2026-07-31T06:28:17.625Z",
+        "status": "complete",
+        "rating": "satisfactory",
+        "ownerId": 6,
+        "ownerName": "Tunde Bakare",
+        "controlIds": [
+            10
+        ]
+    },
+    {
+        "id": 12,
+        "line": 3,
+        "provider": "regulator",
+        "title": "FCA financial crime systems review",
+        "activityType": "review",
+        "plannedStart": "2026-04-12T06:28:17.625Z",
+        "plannedEnd": "2026-05-12T06:28:17.625Z",
+        "status": "complete",
+        "rating": "needs_improvement",
+        "ownerId": 6,
+        "ownerName": "Tunde Bakare",
+        "controlIds": [
+            2,
+            3
+        ]
+    }
+]

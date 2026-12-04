@@ -1,0 +1,58 @@
+[
+    {
+        "id": 1,
+        "ref": "ACT-0001",
+        "title": "Remove residual override roles post-upgrade",
+        "sourceType": "incident",
+        "sourceId": 1,
+        "ownerId": 7,
+        "dueAt": "2026-11-02T06:28:17.625Z",
+        "status": "in_progress",
+        "completedAt": null,
+        "evidenceNote": null,
+        "ownerName": "Ngozi Nwosu",
+        "overdue": false
+    },
+    {
+        "id": 2,
+        "ref": "ACT-0002",
+        "title": "Add DLP rule for external recipients with customer data",
+        "sourceType": "incident",
+        "sourceId": 2,
+        "ownerId": 7,
+        "dueAt": "2026-10-28T06:28:17.625Z",
+        "status": "open",
+        "completedAt": null,
+        "evidenceNote": null,
+        "ownerName": "Ngozi Nwosu",
+        "overdue": true
+    },
+    {
+        "id": 3,
+        "ref": "ACT-0003",
+        "title": "Complete EDD remediation for 14 corporate files",
+        "sourceType": "finding",
+        "sourceId": 1,
+        "ownerId": 5,
+        "dueAt": "2026-11-08T06:28:17.625Z",
+        "status": "in_progress",
+        "completedAt": null,
+        "evidenceNote": null,
+        "ownerName": "Grace Ibekwe",
+        "overdue": false
+    },
+    {
+        "id": 4,
+        "ref": "ACT-0004",
+        "title": "Update mail filtering rules",
+        "sourceType": "incident",
+        "sourceId": 4,
+        "ownerId": 7,
+        "dueAt": "2026-10-14T06:28:17.625Z",
+        "status": "done",
+        "completedAt": "2026-10-15T06:28:17.625Z",
+        "evidenceNote": "Change CR-4471 deployed",
+        "ownerName": "Ngozi Nwosu",
+        "overdue": false
+    }
+]

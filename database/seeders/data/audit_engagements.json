@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "ref": "IA-2026-01",
+        "title": "Financial crime framework",
+        "scope": "Design and operating effectiveness of financial crime framework controls.",
+        "businessUnit": "Retail Banking",
+        "leadId": 6,
+        "status": "closed",
+        "plannedStart": "2026-08-15T06:28:17.625Z",
+        "plannedEnd": "2026-09-19T06:28:17.625Z",
+        "rating": "needs_improvement",
+        "leadName": "Tunde Bakare",
+        "findings": 3,
+        "openFindings": 2
+    },
+    {
+        "id": 2,
+        "ref": "IA-2026-02",
+        "title": "IT general controls",
+        "scope": "Design and operating effectiveness of it general controls controls.",
+        "businessUnit": "Technology",
+        "leadId": 6,
+        "status": "fieldwork",
+        "plannedStart": "2026-10-14T06:28:17.625Z",
+        "plannedEnd": "2026-11-18T06:28:17.625Z",
+        "rating": null,
+        "leadName": "Tunde Bakare",
+        "findings": 1,
+        "openFindings": 1
+    },
+    {
+        "id": 3,
+        "ref": "IA-2026-03",
+        "title": "Third-party risk management",
+        "scope": "Design and operating effectiveness of third-party risk management controls.",
+        "businessUnit": "Operations",
+        "leadId": 6,
+        "status": "planned",
+        "plannedStart": "2026-11-28T06:28:17.625Z",
+        "plannedEnd": "2026-12-28T06:28:17.625Z",
+        "rating": null,
+        "leadName": "Tunde Bakare",
+        "findings": 0,
+        "openFindings": 0
+    },
+    {
+        "id": 4,
+        "ref": "IA-2026-04",
+        "title": "Payments operations",
+        "scope": "Design and operating effectiveness of payments operations controls.",
+        "businessUnit": "Payments",
+        "leadId": 6,
+        "status": "reporting",
+        "plannedStart": "2026-09-19T06:28:17.625Z",
+        "plannedEnd": "2026-10-31T06:28:17.625Z",
+        "rating": null,
+        "leadName": "Tunde Bakare",
+        "findings": 1,
+        "openFindings": 1
+    }
+]

@@ -1,0 +1,259 @@
+[
+    {
+        "id": 1,
+        "ref": "INC-0101",
+        "title": "Payment released without second authoriser",
+        "description": null,
+        "type": "operational",
+        "severity": "high",
+        "status": "investigating",
+        "businessUnit": "Payments",
+        "reportedById": 10,
+        "ownerId": 10,
+        "occurredAt": "2026-10-23T06:28:17.625Z",
+        "reportedAt": "2026-10-23T08:28:17.625Z",
+        "rcaMethod": "5_whys",
+        "rootCause": "Temporary override role left active after system upgrade.",
+        "notifiable": false,
+        "regulator": null,
+        "notificationDueAt": null,
+        "notifiedAt": null,
+        "lessonsLearned": null,
+        "sourceAlertId": null,
+        "closedAt": null,
+        "closedById": null,
+        "ownerName": "Olumide Fashola",
+        "reportedByName": "Olumide Fashola",
+        "closedByName": null,
+        "risks": [
+            {
+                "id": 10,
+                "ref": "R-010",
+                "title": "Payment authorisation bypass"
+            }
+        ],
+        "controls": [
+            {
+                "id": 9,
+                "ref": "C-009",
+                "name": "Payment dual-authorisation above £50k"
+            }
+        ],
+        "obligations": [],
+        "actions": [
+            {
+                "id": 1,
+                "ref": "ACT-0001",
+                "title": "Remove residual override roles post-upgrade",
+                "sourceType": "incident",
+                "sourceId": 1,
+                "ownerId": 7,
+                "dueAt": "2026-11-02T06:28:17.625Z",
+                "status": "in_progress",
+                "completedAt": null,
+                "evidenceNote": null,
+                "ownerName": "Ngozi Nwosu"
+            }
+        ],
+        "evidence": [],
+        "notificationRule": {
+            "regulator": "FCA",
+            "hours": 24,
+            "basis": "FCA PRIN 11 / SUP 15.3: material operational incident, prompt notification"
+        }
+    },
+    {
+        "id": 2,
+        "ref": "INC-0102",
+        "title": "Customer data emailed to wrong recipient",
+        "description": null,
+        "type": "data",
+        "severity": "medium",
+        "status": "remediating",
+        "businessUnit": "Retail Banking",
+        "reportedById": 9,
+        "ownerId": 9,
+        "occurredAt": "2026-10-26T06:28:17.625Z",
+        "reportedAt": "2026-10-26T08:28:17.625Z",
+        "rcaMethod": null,
+        "rootCause": "Autocomplete selected an external address.",
+        "notifiable": true,
+        "regulator": "ICO",
+        "notificationDueAt": "2026-10-29T06:28:17.625Z",
+        "notifiedAt": null,
+        "lessonsLearned": null,
+        "sourceAlertId": null,
+        "closedAt": null,
+        "closedById": null,
+        "ownerName": "Halima Bello",
+        "reportedByName": "Halima Bello",
+        "closedByName": null,
+        "risks": [],
+        "controls": [
+            {
+                "id": 16,
+                "ref": "C-016",
+                "name": "Data loss prevention on outbound email"
+            }
+        ],
+        "obligations": [],
+        "actions": [
+            {
+                "id": 2,
+                "ref": "ACT-0002",
+                "title": "Add DLP rule for external recipients with customer data",
+                "sourceType": "incident",
+                "sourceId": 2,
+                "ownerId": 7,
+                "dueAt": "2026-10-28T06:28:17.625Z",
+                "status": "open",
+                "completedAt": null,
+                "evidenceNote": null,
+                "ownerName": "Ngozi Nwosu"
+            }
+        ],
+        "evidence": [],
+        "notificationRule": {
+            "regulator": "ICO",
+            "hours": 72,
+            "basis": "UK GDPR Art. 33: personal data breach within 72 hours of awareness"
+        }
+    },
+    {
+        "id": 3,
+        "ref": "INC-0103",
+        "title": "Sanctions screening service latency",
+        "description": null,
+        "type": "financial_crime",
+        "severity": "critical",
+        "status": "open",
+        "businessUnit": "Payments",
+        "reportedById": 3,
+        "ownerId": 3,
+        "occurredAt": "2026-10-29T01:28:17.625Z",
+        "reportedAt": "2026-10-29T03:28:17.625Z",
+        "rcaMethod": null,
+        "rootCause": null,
+        "notifiable": false,
+        "regulator": null,
+        "notificationDueAt": null,
+        "notifiedAt": null,
+        "lessonsLearned": null,
+        "sourceAlertId": null,
+        "closedAt": null,
+        "closedById": null,
+        "ownerName": "Funmilayo Adeyemi",
+        "reportedByName": "Funmilayo Adeyemi",
+        "closedByName": null,
+        "risks": [
+            {
+                "id": 2,
+                "ref": "R-002",
+                "title": "Sanctions list latency"
+            }
+        ],
+        "controls": [
+            {
+                "id": 2,
+                "ref": "C-002",
+                "name": "Real-time sanctions screening of outbound payments"
+            }
+        ],
+        "obligations": [],
+        "actions": [],
+        "evidence": [],
+        "notificationRule": {
+            "regulator": "NCA",
+            "hours": 168,
+            "basis": "Handled through the SAR workflow; record decision here"
+        }
+    },
+    {
+        "id": 4,
+        "ref": "INC-0104",
+        "title": "Phishing campaign targeting finance team",
+        "description": null,
+        "type": "cyber",
+        "severity": "medium",
+        "status": "closed",
+        "businessUnit": "Technology",
+        "reportedById": 7,
+        "ownerId": 7,
+        "occurredAt": "2026-10-04T06:28:17.625Z",
+        "reportedAt": "2026-10-04T08:28:17.625Z",
+        "rcaMethod": "ishikawa",
+        "rootCause": "Gaps in mail filtering rules.",
+        "notifiable": false,
+        "regulator": null,
+        "notificationDueAt": null,
+        "notifiedAt": null,
+        "lessonsLearned": "Mail filtering updated; targeted training delivered.",
+        "sourceAlertId": null,
+        "closedAt": "2026-10-17T06:28:17.625Z",
+        "closedById": 7,
+        "ownerName": "Ngozi Nwosu",
+        "reportedByName": "Ngozi Nwosu",
+        "closedByName": "Ngozi Nwosu",
+        "risks": [],
+        "controls": [],
+        "obligations": [],
+        "actions": [
+            {
+                "id": 4,
+                "ref": "ACT-0004",
+                "title": "Update mail filtering rules",
+                "sourceType": "incident",
+                "sourceId": 4,
+                "ownerId": 7,
+                "dueAt": "2026-10-14T06:28:17.625Z",
+                "status": "done",
+                "completedAt": "2026-10-15T06:28:17.625Z",
+                "evidenceNote": "Change CR-4471 deployed",
+                "ownerName": "Ngozi Nwosu"
+            }
+        ],
+        "evidence": [],
+        "notificationRule": {
+            "regulator": "FCA",
+            "hours": 24,
+            "basis": "FCA SUP 15.3: material cyber incident, prompt notification"
+        }
+    },
+    {
+        "id": 5,
+        "ref": "INC-0105",
+        "title": "Late complaint acknowledgement letters",
+        "description": null,
+        "type": "regulatory",
+        "severity": "low",
+        "status": "closed",
+        "businessUnit": "Retail Banking",
+        "reportedById": 9,
+        "ownerId": 9,
+        "occurredAt": "2026-09-19T06:28:17.625Z",
+        "reportedAt": "2026-09-19T08:28:17.625Z",
+        "rcaMethod": null,
+        "rootCause": "Print vendor backlog.",
+        "notifiable": false,
+        "regulator": null,
+        "notificationDueAt": null,
+        "notifiedAt": null,
+        "lessonsLearned": "SLA monitoring added to vendor scorecard.",
+        "sourceAlertId": null,
+        "closedAt": "2026-10-01T06:28:17.625Z",
+        "closedById": 5,
+        "ownerName": "Halima Bello",
+        "reportedByName": "Halima Bello",
+        "closedByName": "Grace Ibekwe",
+        "risks": [],
+        "controls": [],
+        "obligations": [],
+        "actions": [],
+        "evidence": [],
+        "notificationRule": {
+            "regulator": "FCA",
+            "hours": 72,
+            "basis": "FCA SUP 15.3: significant breach of rules"
+        }
+    }
+]

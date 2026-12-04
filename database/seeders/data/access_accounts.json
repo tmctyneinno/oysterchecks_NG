@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1,
+        "account": "adm-jhassan",
+        "system": "Active Directory",
+        "holder": "Jamiu Hassan",
+        "privileged": true,
+        "groups": [
+            "Domain Admins"
+        ],
+        "lastReviewedAt": "2026-08-30T06:28:17.625Z",
+        "reviewedById": 7,
+        "reviewedByName": "Ngozi Nwosu",
+        "reviewAgeDays": 60,
+        "overdue": false
+    },
+    {
+        "id": 2,
+        "account": "svc-payments-batch",
+        "system": "Core Banking",
+        "holder": "Service account",
+        "privileged": true,
+        "groups": [
+            "Payments Release"
+        ],
+        "lastReviewedAt": "2026-08-20T06:28:17.625Z",
+        "reviewedById": 7,
+        "reviewedByName": "Ngozi Nwosu",
+        "reviewAgeDays": 70,
+        "overdue": false
+    },
+    {
+        "id": 3,
+        "account": "adm-anwosu",
+        "system": "Azure",
+        "holder": "Aisha Rabiu",
+        "privileged": true,
+        "groups": [
+            "Global Administrator"
+        ],
+        "lastReviewedAt": "2026-09-14T06:28:17.625Z",
+        "reviewedById": 7,
+        "reviewedByName": "Ngozi Nwosu",
+        "reviewAgeDays": 45,
+        "overdue": false
+    },
+    {
+        "id": 4,
+        "account": "dba-smustapha",
+        "system": "Core Banking DB",
+        "holder": "Samuel Ogunleye",
+        "privileged": true,
+        "groups": [
+            "db_owner"
+        ],
+        "lastReviewedAt": "2026-09-29T06:28:17.625Z",
+        "reviewedById": 7,
+        "reviewedByName": "Ngozi Nwosu",
+        "reviewAgeDays": 30,
+        "overdue": false
+    },
+    {
+        "id": 5,
+        "account": "adm-network",
+        "system": "Firewall",
+        "holder": "Network team",
+        "privileged": true,
+        "groups": [
+            "Superuser"
+        ],
+        "lastReviewedAt": "2026-09-19T06:28:17.625Z",
+        "reviewedById": 7,
+        "reviewedByName": "Ngozi Nwosu",
+        "reviewAgeDays": 40,
+        "overdue": false
+    },
+    {
+        "id": 6,
+        "account": "sap-firefighter",
+        "system": "SAP",
+        "holder": "Finance support",
+        "privileged": true,
+        "groups": [
+            "SAP_ALL"
+        ],
+        "lastReviewedAt": "2026-10-19T06:28:17.625Z",
+        "reviewedById": 7,
+        "reviewedByName": "Ngozi Nwosu",
+        "reviewAgeDays": 10,
+        "overdue": false
+    },
+    {
+        "id": 7,
+        "account": "gnwachukwu",
+        "system": "Active Directory",
+        "holder": "Gbenga Mustapha",
+        "privileged": false,
+        "groups": [
+            "Branch Staff"
+        ],
+        "lastReviewedAt": "2026-04-12T06:28:17.625Z",
+        "reviewedById": null,
+        "reviewedByName": null,
+        "reviewAgeDays": 200,
+        "overdue": false
+    },
+    {
+        "id": 8,
+        "account": "ichukwu",
+        "system": "Salesforce",
+        "holder": "Ifeoma Chukwu",
+        "privileged": false,
+        "groups": [
+            "Relationship Managers"
+        ],
+        "lastReviewedAt": "2026-08-30T06:28:17.625Z",
+        "reviewedById": null,
+        "reviewedByName": null,
+        "reviewAgeDays": 60,
+        "overdue": false
+    }
+]

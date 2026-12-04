@@ -1,0 +1,294 @@
+[
+    {
+        "id": 1,
+        "ref": "AML-2190",
+        "customerId": 1,
+        "transactionId": null,
+        "alertId": null,
+        "type": "transaction",
+        "score": 91,
+        "scoreFactors": [
+            {
+                "factor": "High-risk jurisdiction counterparty (VG)",
+                "weight": 30
+            },
+            {
+                "factor": "Volume >3σ above baseline",
+                "weight": 35
+            },
+            {
+                "factor": "High customer risk rating",
+                "weight": 26
+            }
+        ],
+        "status": "under_review",
+        "analystId": 4,
+        "openedAt": "2026-10-28T23:16:17.625Z",
+        "sarDecisionAt": null,
+        "sarDraft": null,
+        "sarSubmittedAt": null,
+        "ncaReference": null,
+        "outcome": null,
+        "closedAt": null,
+        "customer": {
+            "id": 1,
+            "ref": "CUS-48200",
+            "name": "Hadejia Trading Ltd",
+            "riskRating": "high",
+            "country": "CY"
+        },
+        "analystName": "Chinedu Eze",
+        "sarDaysElapsed": null
+    },
+    {
+        "id": 2,
+        "ref": "AML-2191",
+        "customerId": 6,
+        "transactionId": null,
+        "alertId": null,
+        "type": "sanctions",
+        "score": 78,
+        "scoreFactors": [
+            {
+                "factor": "PEP status",
+                "weight": 40
+            },
+            {
+                "factor": "Fuzzy name match (LSEG)",
+                "weight": 38
+            }
+        ],
+        "status": "under_review",
+        "analystId": 3,
+        "openedAt": "2026-10-28T06:28:17.625Z",
+        "sarDecisionAt": null,
+        "sarDraft": null,
+        "sarSubmittedAt": null,
+        "ncaReference": null,
+        "outcome": null,
+        "closedAt": null,
+        "customer": {
+            "id": 6,
+            "ref": "CUS-48205",
+            "name": "Nneka Okoro-Bassey",
+            "riskRating": "enhanced",
+            "country": "NG"
+        },
+        "analystName": "Funmilayo Adeyemi",
+        "sarDaysElapsed": null
+    },
+    {
+        "id": 3,
+        "ref": "AML-2192",
+        "customerId": 2,
+        "transactionId": null,
+        "alertId": null,
+        "type": "kyc",
+        "score": 64,
+        "scoreFactors": [
+            {
+                "factor": "KYB not verified after 24h",
+                "weight": 44
+            },
+            {
+                "factor": "Medium-risk jurisdiction",
+                "weight": 20
+            }
+        ],
+        "status": "new",
+        "analystId": null,
+        "openedAt": "2026-10-28T18:28:17.625Z",
+        "sarDecisionAt": null,
+        "sarDraft": null,
+        "sarSubmittedAt": null,
+        "ncaReference": null,
+        "outcome": null,
+        "closedAt": null,
+        "customer": {
+            "id": 2,
+            "ref": "CUS-48201",
+            "name": "Mainland Holdings SA",
+            "riskRating": "standard",
+            "country": "DE"
+        },
+        "analystName": null,
+        "sarDaysElapsed": null
+    },
+    {
+        "id": 4,
+        "ref": "AML-2193",
+        "customerId": 7,
+        "transactionId": null,
+        "alertId": null,
+        "type": "edd",
+        "score": 55,
+        "scoreFactors": [
+            {
+                "factor": "Source of wealth unverified",
+                "weight": 35
+            },
+            {
+                "factor": "High-risk jurisdiction",
+                "weight": 20
+            }
+        ],
+        "status": "escalated",
+        "analystId": 4,
+        "openedAt": "2026-10-25T06:28:17.625Z",
+        "sarDecisionAt": null,
+        "sarDraft": null,
+        "sarSubmittedAt": null,
+        "ncaReference": null,
+        "outcome": null,
+        "closedAt": null,
+        "customer": {
+            "id": 7,
+            "ref": "CUS-48206",
+            "name": "Dapo Fagbemi",
+            "riskRating": "high",
+            "country": "VG"
+        },
+        "analystName": "Chinedu Eze",
+        "sarDaysElapsed": null
+    },
+    {
+        "id": 5,
+        "ref": "AML-2194",
+        "customerId": 17,
+        "transactionId": null,
+        "alertId": null,
+        "type": "transaction",
+        "score": 88,
+        "scoreFactors": [
+            {
+                "factor": "Structuring: sub-threshold transfers",
+                "weight": 48
+            },
+            {
+                "factor": "Medium-risk jurisdiction (NG)",
+                "weight": 40
+            }
+        ],
+        "status": "sar_decided",
+        "analystId": 3,
+        "openedAt": "2026-10-17T06:28:17.625Z",
+        "sarDecisionAt": "2026-10-20T06:28:17.625Z",
+        "sarDraft": "Subject: Femi Adebayo. Grounds for suspicion: Structuring: sub-threshold transfers; Medium-risk jurisdiction (NG).",
+        "sarSubmittedAt": null,
+        "ncaReference": null,
+        "outcome": null,
+        "closedAt": null,
+        "customer": {
+            "id": 17,
+            "ref": "CUS-48216",
+            "name": "Femi Adebayo",
+            "riskRating": "standard",
+            "country": "NG"
+        },
+        "analystName": "Funmilayo Adeyemi",
+        "sarDaysElapsed": 9
+    },
+    {
+        "id": 6,
+        "ref": "AML-2195",
+        "customerId": 18,
+        "transactionId": null,
+        "alertId": null,
+        "type": "transaction",
+        "score": 72,
+        "scoreFactors": [
+            {
+                "factor": "Rapid movement of funds",
+                "weight": 42
+            },
+            {
+                "factor": "High-risk jurisdiction",
+                "weight": 30
+            }
+        ],
+        "status": "sar_decided",
+        "analystId": 3,
+        "openedAt": "2026-10-22T06:28:17.625Z",
+        "sarDecisionAt": "2026-10-23T06:28:17.625Z",
+        "sarDraft": "Subject: Calabar Yachts SL. Grounds for suspicion: Rapid movement of funds; High-risk jurisdiction.",
+        "sarSubmittedAt": null,
+        "ncaReference": null,
+        "outcome": null,
+        "closedAt": null,
+        "customer": {
+            "id": 18,
+            "ref": "CUS-48217",
+            "name": "Calabar Yachts SL",
+            "riskRating": "high",
+            "country": "VG"
+        },
+        "analystName": "Funmilayo Adeyemi",
+        "sarDaysElapsed": 6
+    },
+    {
+        "id": 7,
+        "ref": "AML-2196",
+        "customerId": 12,
+        "transactionId": null,
+        "alertId": null,
+        "type": "transaction",
+        "score": 69,
+        "scoreFactors": [
+            {
+                "factor": "Cash-intensive pattern",
+                "weight": 69
+            }
+        ],
+        "status": "sar_submitted",
+        "analystId": 3,
+        "openedAt": "2026-09-29T06:28:17.625Z",
+        "sarDecisionAt": "2026-10-02T06:28:17.625Z",
+        "sarDraft": "Subject: Ifeanyi Madu. Grounds for suspicion: Cash-intensive pattern.",
+        "sarSubmittedAt": "2026-10-05T06:28:17.625Z",
+        "ncaReference": "NCA-SAR-7741902",
+        "outcome": null,
+        "closedAt": null,
+        "customer": {
+            "id": 12,
+            "ref": "CUS-48211",
+            "name": "Ifeanyi Madu",
+            "riskRating": "enhanced",
+            "country": "AE"
+        },
+        "analystName": "Funmilayo Adeyemi",
+        "sarDaysElapsed": null
+    },
+    {
+        "id": 8,
+        "ref": "AML-2197",
+        "customerId": 10,
+        "transactionId": null,
+        "alertId": null,
+        "type": "sanctions",
+        "score": 22,
+        "scoreFactors": [
+            {
+                "factor": "Name match, secondary identifiers differ",
+                "weight": 22
+            }
+        ],
+        "status": "closed",
+        "analystId": 4,
+        "openedAt": "2026-10-09T06:28:17.625Z",
+        "sarDecisionAt": null,
+        "sarDraft": null,
+        "sarSubmittedAt": null,
+        "ncaReference": null,
+        "outcome": "False positive. No further action.",
+        "closedAt": "2026-10-11T06:28:17.625Z",
+        "customer": {
+            "id": 10,
+            "ref": "CUS-48209",
+            "name": "Sade Popoola",
+            "riskRating": "standard",
+            "country": "GB"
+        },
+        "analystName": "Chinedu Eze",
+        "sarDaysElapsed": null
+    }
+]

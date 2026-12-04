@@ -1,0 +1,262 @@
+[
+    {
+        "id": 1,
+        "name": "Initiation",
+        "startWeek": 1,
+        "endWeek": 3,
+        "scope": "Programme mobilised, executive sponsorship, governance, DPIA, environments provisioned",
+        "gate": "Steering committee sign-off",
+        "status": "complete",
+        "signedOffAt": "2026-08-10T06:28:17.625Z",
+        "tasks": [
+            {
+                "id": 1,
+                "phaseId": 1,
+                "title": "Executive sponsor confirmed",
+                "done": true,
+                "doneAt": "2026-09-29T06:28:17.625Z"
+            },
+            {
+                "id": 2,
+                "phaseId": 1,
+                "title": "Programme governance established",
+                "done": true,
+                "doneAt": "2026-09-30T06:28:17.625Z"
+            },
+            {
+                "id": 3,
+                "phaseId": 1,
+                "title": "DPIA completed (UK GDPR Art. 35)",
+                "done": true,
+                "doneAt": "2026-10-01T06:28:17.625Z"
+            },
+            {
+                "id": 4,
+                "phaseId": 1,
+                "title": "Environments provisioned",
+                "done": true,
+                "doneAt": "2026-10-02T06:28:17.625Z"
+            }
+        ],
+        "progress": 100
+    },
+    {
+        "id": 2,
+        "name": "Discovery & Assessment",
+        "startWeek": 4,
+        "endWeek": 6,
+        "scope": "GRC gap analysis, regulatory mapping, system inventory, data quality assessment",
+        "gate": "Gap analysis accepted",
+        "status": "complete",
+        "signedOffAt": "2026-08-30T06:28:17.625Z",
+        "tasks": [
+            {
+                "id": 5,
+                "phaseId": 2,
+                "title": "GRC gap analysis",
+                "done": true,
+                "doneAt": "2026-09-29T06:28:17.625Z"
+            },
+            {
+                "id": 6,
+                "phaseId": 2,
+                "title": "Regulatory mapping finalised",
+                "done": true,
+                "doneAt": "2026-09-30T06:28:17.625Z"
+            },
+            {
+                "id": 7,
+                "phaseId": 2,
+                "title": "System inventory documented",
+                "done": true,
+                "doneAt": "2026-10-01T06:28:17.625Z"
+            },
+            {
+                "id": 8,
+                "phaseId": 2,
+                "title": "Data quality assessment",
+                "done": true,
+                "doneAt": "2026-10-02T06:28:17.625Z"
+            }
+        ],
+        "progress": 100
+    },
+    {
+        "id": 3,
+        "name": "Design & Architecture",
+        "startWeek": 7,
+        "endWeek": 10,
+        "scope": "Solution design, control library, CCM rules, integrations, dashboards, security architecture",
+        "gate": "Design authority sign-off",
+        "status": "complete",
+        "signedOffAt": "2026-09-19T06:28:17.625Z",
+        "tasks": [
+            {
+                "id": 9,
+                "phaseId": 3,
+                "title": "Control library defined",
+                "done": true,
+                "doneAt": "2026-09-29T06:28:17.625Z"
+            },
+            {
+                "id": 10,
+                "phaseId": 3,
+                "title": "CCM rules designed",
+                "done": true,
+                "doneAt": "2026-09-30T06:28:17.625Z"
+            },
+            {
+                "id": 11,
+                "phaseId": 3,
+                "title": "Integrations specified",
+                "done": true,
+                "doneAt": "2026-10-01T06:28:17.625Z"
+            },
+            {
+                "id": 12,
+                "phaseId": 3,
+                "title": "Security architecture signed off",
+                "done": true,
+                "doneAt": "2026-10-02T06:28:17.625Z"
+            }
+        ],
+        "progress": 100
+    },
+    {
+        "id": 4,
+        "name": "Build & Configure",
+        "startWeek": 11,
+        "endWeek": 18,
+        "scope": "Platform build, integrations unit-tested, dashboards, automation and workflows",
+        "gate": "Build complete",
+        "status": "in_progress",
+        "signedOffAt": null,
+        "tasks": [
+            {
+                "id": 13,
+                "phaseId": 4,
+                "title": "CCM engine & 12 default rules",
+                "done": true,
+                "doneAt": "2026-09-29T06:28:17.625Z"
+            },
+            {
+                "id": 14,
+                "phaseId": 4,
+                "title": "Executive dashboard",
+                "done": true,
+                "doneAt": "2026-09-30T06:28:17.625Z"
+            },
+            {
+                "id": 15,
+                "phaseId": 4,
+                "title": "Core banking stream integration",
+                "done": true,
+                "doneAt": "2026-10-01T06:28:17.625Z"
+            },
+            {
+                "id": 16,
+                "phaseId": 4,
+                "title": "Workday integration",
+                "done": false,
+                "doneAt": null
+            },
+            {
+                "id": 17,
+                "phaseId": 4,
+                "title": "SAR workflow",
+                "done": false,
+                "doneAt": null
+            },
+            {
+                "id": 18,
+                "phaseId": 4,
+                "title": "Board pack automation",
+                "done": false,
+                "doneAt": null
+            }
+        ],
+        "progress": 50
+    },
+    {
+        "id": 5,
+        "name": "Testing & QA",
+        "startWeek": 19,
+        "endWeek": 22,
+        "scope": "SIT, UAT, penetration test, performance and compliance, then a go/no-go decision",
+        "gate": "Go/No-Go",
+        "status": "not_started",
+        "signedOffAt": null,
+        "tasks": [
+            {
+                "id": 19,
+                "phaseId": 5,
+                "title": "SIT complete (>99% data quality)",
+                "done": false,
+                "doneAt": null
+            },
+            {
+                "id": 20,
+                "phaseId": 5,
+                "title": "UAT passed",
+                "done": false,
+                "doneAt": null
+            },
+            {
+                "id": 21,
+                "phaseId": 5,
+                "title": "CREST penetration test",
+                "done": false,
+                "doneAt": null
+            },
+            {
+                "id": 22,
+                "phaseId": 5,
+                "title": "Performance validated",
+                "done": false,
+                "doneAt": null
+            }
+        ],
+        "progress": 0
+    },
+    {
+        "id": 6,
+        "name": "Implementation & Training",
+        "startWeek": 23,
+        "endWeek": 26,
+        "scope": "Phased rollout, data migration, training, parallel run, BAU handover",
+        "gate": "BAU handover",
+        "status": "not_started",
+        "signedOffAt": null,
+        "tasks": [
+            {
+                "id": 23,
+                "phaseId": 6,
+                "title": "Data migrated",
+                "done": false,
+                "doneAt": null
+            },
+            {
+                "id": 24,
+                "phaseId": 6,
+                "title": "All users trained",
+                "done": false,
+                "doneAt": null
+            },
+            {
+                "id": 25,
+                "phaseId": 6,
+                "title": "Parallel run",
+                "done": false,
+                "doneAt": null
+            },
+            {
+                "id": 26,
+                "phaseId": 6,
+                "title": "BAU handover",
+                "done": false,
+                "doneAt": null
+            }
+        ],
+        "progress": 0
+    }
+]

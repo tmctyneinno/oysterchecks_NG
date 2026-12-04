@@ -1,0 +1,702 @@
+[
+    {
+        "id": 1,
+        "ref": "R-001",
+        "title": "Unscreened cross-border payments",
+        "description": null,
+        "category": "Financial Crime",
+        "ownerId": 3,
+        "businessUnit": "Payments",
+        "impact": 5,
+        "likelihood": 4,
+        "treatment": "mitigate",
+        "treatmentPlan": "Strengthen mapped controls and extend CCM coverage.",
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Funmilayo Adeyemi",
+        "inherent": {
+            "impact": 5,
+            "likelihood": 4,
+            "score": 20,
+            "band": "critical"
+        },
+        "residual": {
+            "impact": 5,
+            "likelihood": 1,
+            "score": 5,
+            "band": "moderate",
+            "reduction": 0.72
+        },
+        "controlGap": false,
+        "controls": [
+            {
+                "id": 2,
+                "ref": "C-002",
+                "name": "Real-time sanctions screening of outbound payments",
+                "effectiveness": "effective",
+                "ccmRuleId": "CCM-002"
+            },
+            {
+                "id": 11,
+                "ref": "C-011",
+                "name": "Transaction monitoring scenario tuning review",
+                "effectiveness": "partially_effective",
+                "ccmRuleId": null
+            }
+        ],
+        "kris": [
+            {
+                "id": 1,
+                "riskId": 1,
+                "name": "Unscreened payments >£10k (24h)",
+                "unit": "",
+                "value": 3,
+                "amber": 2,
+                "red": 5,
+                "history": [
+                    1,
+                    1.2,
+                    1.3,
+                    1.5,
+                    1.6,
+                    1.7,
+                    1.8,
+                    2,
+                    2.3,
+                    2.3,
+                    2.6,
+                    2.7
+                ],
+                "updatedAt": "2026-10-29T06:28:17.625Z",
+                "status": "amber"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "ref": "R-002",
+        "title": "Sanctions list latency",
+        "description": null,
+        "category": "Financial Crime",
+        "ownerId": 2,
+        "businessUnit": "Payments",
+        "impact": 4,
+        "likelihood": 3,
+        "treatment": "mitigate",
+        "treatmentPlan": "Strengthen mapped controls and extend CCM coverage.",
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Daniel Okafor",
+        "inherent": {
+            "impact": 4,
+            "likelihood": 3,
+            "score": 12,
+            "band": "high"
+        },
+        "residual": {
+            "impact": 4,
+            "likelihood": 1,
+            "score": 4,
+            "band": "low",
+            "reduction": 0.6
+        },
+        "controlGap": false,
+        "controls": [
+            {
+                "id": 2,
+                "ref": "C-002",
+                "name": "Real-time sanctions screening of outbound payments",
+                "effectiveness": "effective",
+                "ccmRuleId": "CCM-002"
+            }
+        ],
+        "kris": []
+    },
+    {
+        "id": 3,
+        "ref": "R-003",
+        "title": "Third-party data breach",
+        "description": null,
+        "category": "Cyber & Data",
+        "ownerId": 7,
+        "businessUnit": "Technology",
+        "impact": 5,
+        "likelihood": 3,
+        "treatment": "mitigate",
+        "treatmentPlan": "Strengthen mapped controls and extend CCM coverage.",
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Ngozi Nwosu",
+        "inherent": {
+            "impact": 5,
+            "likelihood": 3,
+            "score": 15,
+            "band": "critical"
+        },
+        "residual": {
+            "impact": 5,
+            "likelihood": 1,
+            "score": 5,
+            "band": "moderate",
+            "reduction": 0.6
+        },
+        "controlGap": false,
+        "controls": [
+            {
+                "id": 16,
+                "ref": "C-016",
+                "name": "Data loss prevention on outbound email",
+                "effectiveness": "effective",
+                "ccmRuleId": null
+            }
+        ],
+        "kris": [
+            {
+                "id": 5,
+                "riskId": 3,
+                "name": "Critical suppliers without cyber review",
+                "unit": "",
+                "value": 1,
+                "amber": 2,
+                "red": 3,
+                "history": [
+                    2.1,
+                    1.8,
+                    1.9,
+                    1.7,
+                    1.9,
+                    1.8,
+                    1.6,
+                    1.8,
+                    1.6,
+                    1.6,
+                    1.4,
+                    1.4
+                ],
+                "updatedAt": "2026-10-29T06:28:17.625Z",
+                "status": "green"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "ref": "R-004",
+        "title": "Privileged access sprawl",
+        "description": null,
+        "category": "Cyber & Data",
+        "ownerId": 7,
+        "businessUnit": "Technology",
+        "impact": 3,
+        "likelihood": 4,
+        "treatment": "mitigate",
+        "treatmentPlan": "Strengthen mapped controls and extend CCM coverage.",
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Ngozi Nwosu",
+        "inherent": {
+            "impact": 3,
+            "likelihood": 4,
+            "score": 12,
+            "band": "high"
+        },
+        "residual": {
+            "impact": 3,
+            "likelihood": 4,
+            "score": 12,
+            "band": "high",
+            "reduction": 0
+        },
+        "controlGap": false,
+        "controls": [
+            {
+                "id": 7,
+                "ref": "C-007",
+                "name": "Quarterly privileged access review",
+                "effectiveness": "ineffective",
+                "ccmRuleId": "CCM-007"
+            }
+        ],
+        "kris": [
+            {
+                "id": 2,
+                "riskId": 4,
+                "name": "Privileged accounts overdue review",
+                "unit": "%",
+                "value": 0,
+                "amber": 10,
+                "red": 20,
+                "history": [
+                    8.1,
+                    9.9,
+                    11.3,
+                    12.8,
+                    13.6,
+                    14.9,
+                    17.2,
+                    19,
+                    20.1,
+                    21.9,
+                    22.7,
+                    25.1
+                ],
+                "updatedAt": "2026-10-29T06:28:17.625Z",
+                "status": "green"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "ref": "R-005",
+        "title": "Late regulatory reporting",
+        "description": null,
+        "category": "Regulatory",
+        "ownerId": 2,
+        "businessUnit": "Operations",
+        "impact": 4,
+        "likelihood": 2,
+        "treatment": "mitigate",
+        "treatmentPlan": "Strengthen mapped controls and extend CCM coverage.",
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Daniel Okafor",
+        "inherent": {
+            "impact": 4,
+            "likelihood": 2,
+            "score": 8,
+            "band": "moderate"
+        },
+        "residual": {
+            "impact": 4,
+            "likelihood": 1,
+            "score": 4,
+            "band": "low",
+            "reduction": 0.6
+        },
+        "controlGap": false,
+        "controls": [
+            {
+                "id": 8,
+                "ref": "C-008",
+                "name": "Regulatory return submission by deadline",
+                "effectiveness": "effective",
+                "ccmRuleId": "CCM-008"
+            }
+        ],
+        "kris": []
+    },
+    {
+        "id": 6,
+        "ref": "R-006",
+        "title": "Incomplete or late SAR filings",
+        "description": null,
+        "category": "Financial Crime",
+        "ownerId": 3,
+        "businessUnit": "Retail Banking",
+        "impact": 5,
+        "likelihood": 2,
+        "treatment": "mitigate",
+        "treatmentPlan": "Strengthen mapped controls and extend CCM coverage.",
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Funmilayo Adeyemi",
+        "inherent": {
+            "impact": 5,
+            "likelihood": 2,
+            "score": 10,
+            "band": "high"
+        },
+        "residual": {
+            "impact": 5,
+            "likelihood": 1,
+            "score": 5,
+            "band": "moderate",
+            "reduction": 0.30000000000000004
+        },
+        "controlGap": false,
+        "controls": [
+            {
+                "id": 3,
+                "ref": "C-003",
+                "name": "SAR submission within regulatory timeframe",
+                "effectiveness": "partially_effective",
+                "ccmRuleId": "CCM-003"
+            }
+        ],
+        "kris": []
+    },
+    {
+        "id": 7,
+        "ref": "R-007",
+        "title": "Critical supplier concentration",
+        "description": null,
+        "category": "Operational",
+        "ownerId": 1,
+        "businessUnit": "Operations",
+        "impact": 3,
+        "likelihood": 3,
+        "treatment": "accept",
+        "treatmentPlan": null,
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Adaeze Okonkwo",
+        "inherent": {
+            "impact": 3,
+            "likelihood": 3,
+            "score": 9,
+            "band": "moderate"
+        },
+        "residual": {
+            "impact": 3,
+            "likelihood": 2,
+            "score": 6,
+            "band": "moderate",
+            "reduction": 0.30000000000000004
+        },
+        "controlGap": false,
+        "controls": [
+            {
+                "id": 15,
+                "ref": "C-015",
+                "name": "Supplier due diligence before contract award",
+                "effectiveness": "partially_effective",
+                "ccmRuleId": null
+            }
+        ],
+        "kris": []
+    },
+    {
+        "id": 8,
+        "ref": "R-008",
+        "title": "Vetting backlog for new starters",
+        "description": null,
+        "category": "People",
+        "ownerId": 8,
+        "businessUnit": "People",
+        "impact": 2,
+        "likelihood": 4,
+        "treatment": "mitigate",
+        "treatmentPlan": "Strengthen mapped controls and extend CCM coverage.",
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Ibrahim Musa",
+        "inherent": {
+            "impact": 2,
+            "likelihood": 4,
+            "score": 8,
+            "band": "moderate"
+        },
+        "residual": {
+            "impact": 2,
+            "likelihood": 2,
+            "score": 4,
+            "band": "low",
+            "reduction": 0.6
+        },
+        "controlGap": false,
+        "controls": [
+            {
+                "id": 6,
+                "ref": "C-006",
+                "name": "Pre-employment vetting before system access",
+                "effectiveness": "effective",
+                "ccmRuleId": "CCM-006"
+            }
+        ],
+        "kris": [
+            {
+                "id": 3,
+                "riskId": 8,
+                "name": "Average vetting clearance time",
+                "unit": " days",
+                "value": 8.5,
+                "amber": 9,
+                "red": 12,
+                "history": [
+                    7.5,
+                    6.9,
+                    7.4,
+                    7.6,
+                    7.4,
+                    7.2,
+                    7.5,
+                    7.3,
+                    8.3,
+                    8.2,
+                    8.5,
+                    8.6
+                ],
+                "updatedAt": "2026-10-29T06:28:17.625Z",
+                "status": "green"
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "ref": "R-009",
+        "title": "AI risk-scoring model drift",
+        "description": null,
+        "category": "Model",
+        "ownerId": 1,
+        "businessUnit": "Technology",
+        "impact": 3,
+        "likelihood": 2,
+        "treatment": "mitigate",
+        "treatmentPlan": "Strengthen mapped controls and extend CCM coverage.",
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Adaeze Okonkwo",
+        "inherent": {
+            "impact": 3,
+            "likelihood": 2,
+            "score": 6,
+            "band": "moderate"
+        },
+        "residual": {
+            "impact": 3,
+            "likelihood": 2,
+            "score": 6,
+            "band": "moderate",
+            "reduction": 0
+        },
+        "controlGap": true,
+        "controls": [],
+        "kris": []
+    },
+    {
+        "id": 10,
+        "ref": "R-010",
+        "title": "Payment authorisation bypass",
+        "description": null,
+        "category": "Operational",
+        "ownerId": 10,
+        "businessUnit": "Payments",
+        "impact": 5,
+        "likelihood": 3,
+        "treatment": "mitigate",
+        "treatmentPlan": "Strengthen mapped controls and extend CCM coverage.",
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Olumide Fashola",
+        "inherent": {
+            "impact": 5,
+            "likelihood": 3,
+            "score": 15,
+            "band": "critical"
+        },
+        "residual": {
+            "impact": 5,
+            "likelihood": 1,
+            "score": 5,
+            "band": "moderate",
+            "reduction": 0.6
+        },
+        "controlGap": false,
+        "controls": [
+            {
+                "id": 9,
+                "ref": "C-009",
+                "name": "Payment dual-authorisation above £50k",
+                "effectiveness": "ineffective",
+                "ccmRuleId": "CCM-012"
+            },
+            {
+                "id": 10,
+                "ref": "C-010",
+                "name": "Daily nostro reconciliation",
+                "effectiveness": "effective",
+                "ccmRuleId": "CCM-012"
+            }
+        ],
+        "kris": [
+            {
+                "id": 4,
+                "riskId": 10,
+                "name": "Dual-auth exceptions (7d)",
+                "unit": "",
+                "value": 7,
+                "amber": 2,
+                "red": 6,
+                "history": [
+                    1.1,
+                    1.3,
+                    1.5,
+                    1.8,
+                    2,
+                    2.3,
+                    2.6,
+                    2.7,
+                    3,
+                    3.2,
+                    3.5,
+                    3.8
+                ],
+                "updatedAt": "2026-10-29T06:28:17.625Z",
+                "status": "red"
+            }
+        ]
+    },
+    {
+        "id": 11,
+        "ref": "R-011",
+        "title": "ESG disclosure inaccuracy",
+        "description": null,
+        "category": "Regulatory",
+        "ownerId": 2,
+        "businessUnit": "Operations",
+        "impact": 3,
+        "likelihood": 2,
+        "treatment": "accept",
+        "treatmentPlan": null,
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Daniel Okafor",
+        "inherent": {
+            "impact": 3,
+            "likelihood": 2,
+            "score": 6,
+            "band": "moderate"
+        },
+        "residual": {
+            "impact": 3,
+            "likelihood": 2,
+            "score": 6,
+            "band": "moderate",
+            "reduction": 0
+        },
+        "controlGap": true,
+        "controls": [],
+        "kris": []
+    },
+    {
+        "id": 12,
+        "ref": "R-012",
+        "title": "Legacy integration failure",
+        "description": null,
+        "category": "Operational",
+        "ownerId": 7,
+        "businessUnit": "Technology",
+        "impact": 4,
+        "likelihood": 2,
+        "treatment": "transfer",
+        "treatmentPlan": null,
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Ngozi Nwosu",
+        "inherent": {
+            "impact": 4,
+            "likelihood": 2,
+            "score": 8,
+            "band": "moderate"
+        },
+        "residual": {
+            "impact": 4,
+            "likelihood": 1,
+            "score": 4,
+            "band": "low",
+            "reduction": 0.6
+        },
+        "controlGap": false,
+        "controls": [
+            {
+                "id": 12,
+                "ref": "C-012",
+                "name": "Change management approval for production releases",
+                "effectiveness": "effective",
+                "ccmRuleId": "CCM-012"
+            }
+        ],
+        "kris": []
+    },
+    {
+        "id": 13,
+        "ref": "R-013",
+        "title": "Mis-selling in retail products",
+        "description": null,
+        "category": "Conduct",
+        "ownerId": 9,
+        "businessUnit": "Retail Banking",
+        "impact": 4,
+        "likelihood": 2,
+        "treatment": "mitigate",
+        "treatmentPlan": "Strengthen mapped controls and extend CCM coverage.",
+        "treatmentDueAt": "2026-12-13T06:28:17.625Z",
+        "source": "manual",
+        "status": "open",
+        "escalatedToBoard": false,
+        "lastReviewedAt": "2026-10-09T06:28:17.625Z",
+        "createdAt": "2026-10-29T06:28:17.000Z",
+        "ownerName": "Halima Bello",
+        "inherent": {
+            "impact": 4,
+            "likelihood": 2,
+            "score": 8,
+            "band": "moderate"
+        },
+        "residual": {
+            "impact": 4,
+            "likelihood": 2,
+            "score": 8,
+            "band": "moderate",
+            "reduction": 0
+        },
+        "controlGap": false,
+        "controls": [
+            {
+                "id": 14,
+                "ref": "C-014",
+                "name": "Complaints root-cause review",
+                "effectiveness": "not_tested",
+                "ccmRuleId": null
+            }
+        ],
+        "kris": []
+    }
+]
