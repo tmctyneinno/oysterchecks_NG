@@ -111,8 +111,11 @@ class verifyMeAddress
           $res = json_decode($resp,true);
           Log::info(['info' => $res]);
             $res['type'] = 'individual';
-             $this->chargeUser($slug->fee, $res['customerReference'], $res['type']);
-            event(new AddressVerificationCreated($res, $address_verification));
+            // Charge and record together: never charge without a tracked verification.
+            DB::transaction(function () use ($slug, $res, $address_verification) {
+                $this->chargeUser($slug->fee, $res['customerReference'], $res['type']);
+                event(new AddressVerificationCreated($res, $address_verification));
+            });
           Session::flash('alert', 'success');
           Session::flash('message', 'Address successfully sent for verifications');
           return back();
@@ -155,8 +158,10 @@ class verifyMeAddress
             $res = json_decode($resp,true);
             $res['type'] = 'guarantor';
              Log::info(['info' => $res]);
-             $this->chargeUser($slug->fee, $res['customerReference'], $res['type']);
-            event(new AddressVerificationCreated($res, $address_verification));
+            DB::transaction(function () use ($slug, $res, $address_verification) {
+                $this->chargeUser($slug->fee, $res['customerReference'], $res['type']);
+                event(new AddressVerificationCreated($res, $address_verification));
+            });
             Session::flash('alert', 'success');
             Session::flash('message', 'Address successfully sent for verifications');
             return back();

@@ -78,7 +78,7 @@
                                  <td>
                                      <p>₦{{ number_format($trans->verification->fee, 2) }}</p>
                                  </td>
-                                 <td>@if($trans->status == 'successful') <span class="text-success"> {{$trans->status}}</span> @elseif($trans->status == 'pending')<span class="text-warning"> {{$trans->status}}</span> @else <span class="text-danger"> {{$trans->status}}</span> @endif </td>
+                                 <td>@php $display = $trans->status_display; @endphp <span class="badge badge-soft-{{ $display['color'] }}">{{ $display['label'] }}</span></td>
                                  <td>
                                      {{ \Carbon\Carbon::parse($trans->created_at)->format('jS F Y, h:ia') }}
 

@@ -13,6 +13,8 @@ use App\Models\AddressVerification;
 use App\Models\AddressVerificationDetail;
 use App\Models\States;
 use App\Traits\sandbox;
+use Illuminate\Support\Facades\DB;
+use App\Support\AddressStatus;
 use Vinkla\Hashids\Facades\Hashids;
 
 Trait generateHeaderReports
@@ -62,44 +64,30 @@ public function generateHeaderReports($slug){
         $data['verifications'] = $address_verifications;
         $slug->hashid =  encodeId($slug->id);
         $data['slug'] = $slug;
+        $data['all'] = $data['IN_PROGRESS'] = $data['pending'] = $data['completed'] = $data['cancelled'] = 0;
         if(count($address_verifications) > 0){
-        $data['address_verifications'] = $address_verifications->load('addressVerificationDetail');
-        $data['all'] = AddressVerificationDetail::whereHas('addressVerification', function ($query) use ($user, $slug) {
-                $query->where([
-                    'user_id' => $user->id,
-                    'verification_id' => $slug->id,
-                ]);
-            })->count();
-                $data['IN_PROGRESS'] = AddressVerificationDetail::with('addressVerification')
-                ->where('status', 'IN_PROGRESS')
-                ->whereHas('addressVerification', function ($query) use ($user, $slug) {
-                    $query->where('user_id', $user->id)
-                        ->where('verification_id', $slug->id);
-                })
-                ->count();
+            $data['address_verifications'] = $address_verifications->load('addressVerificationDetail');
 
-                 $data['pending'] = AddressVerificationDetail::with('addressVerification')
-                ->where('status', 'pending')
-                ->whereHas('addressVerification', function ($query) use ($user, $slug) {
+            // Same scope as the table: this user, this verification type, current sandbox mode.
+            $sandbox = $this->sandbox();
+            $scoped = function () use ($user, $slug, $sandbox) {
+                return AddressVerificationDetail::whereHas('addressVerification', function ($query) use ($user, $slug, $sandbox) {
                     $query->where('user_id', $user->id)
-                        ->where('verification_id', $slug->id);
-                })->count();
+                        ->where('verification_id', $slug->id)
+                        ->where('is_sandbox', $sandbox);
+                });
+            };
+            // Statuses are stored in mixed case (legacy "completed" vs QoreID "COMPLETED").
+            $withStatus = function (array $statuses) use ($scoped) {
+                return $scoped()->whereIn(DB::raw('UPPER(status)'), $statuses)->count();
+            };
 
-                   $data['completed'] = AddressVerificationDetail::with('addressVerification')
-                ->where('status', 'completed')->orWhere('status', 'COMPLETED')
-                ->whereHas('addressVerification', function ($query) use ($user, $slug) {
-                    $query->where('user_id', $user->id)
-                        ->where('verification_id', $slug->id);
-                })->count();
-
-                 $data['cancelled'] = AddressVerificationDetail::with('addressVerification')
-                ->where('status', 'cancelled')->orWhere('status', 'rejected')
-                ->whereHas('addressVerification', function ($query) use ($user, $slug) {
-                    $query->where('user_id', $user->id)
-                        ->where('verification_id', $slug->id);
-                })->count();
-
-         }
+            $data['all'] = $scoped()->count();
+            $data['IN_PROGRESS'] = $withStatus(AddressStatus::RAW_IN_PROGRESS);
+            $data['pending'] = $withStatus(AddressStatus::RAW_PENDING);
+            $data['completed'] = $withStatus(array_merge(AddressStatus::RAW_COMPLETED, AddressStatus::RAW_LEGACY_NOT_VERIFIED));
+            $data['cancelled'] = $withStatus(AddressStatus::RAW_CANCELLED);
+        }
 
         $data['fields'] = FieldInput::where(['slug'=>'candidate'])->get();
         $data['states'] = States::get();

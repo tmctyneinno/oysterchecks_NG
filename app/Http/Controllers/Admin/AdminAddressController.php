@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use App\Models\Verification;
 use App\Models\AddressVerification;
 use App\Models\AddressVerificationDetail;
+use App\Support\AddressStatus;
+use Illuminate\Support\Facades\DB;
 
 class AdminAddressController extends Controller
 { 
@@ -16,10 +18,14 @@ class AdminAddressController extends Controller
         $slug = Verification::where(['slug' => $slug])->first();
         $data['slug'] = Verification::where(['slug' => $slug->slug])->first();
     
-        $data['success'] = AddressVerification::where(['status'=>'completed', 'verification_id'=>$slug->id])->get();
-        $data['failed'] = AddressVerification::where(['status'=>'failed', 'verification_id'=>$slug->id])->get();
-        $data['pending'] = AddressVerification::where(['status'=>'pending', 'verification_id'=>$slug->id])->get();          
-        $data['logs'] = AddressVerification::where(['verification_id'=>$slug->id])->latest()->get();
+        // Statuses are stored in mixed case; group them the same way the client pages do.
+        $byStatus = fn (array $statuses) => AddressVerification::where('verification_id', $slug->id)
+            ->whereIn(DB::raw('UPPER(status)'), $statuses)->get();
+        $data['success'] = $byStatus(array_merge(AddressStatus::RAW_COMPLETED, AddressStatus::RAW_LEGACY_NOT_VERIFIED));
+        $data['failed'] = $byStatus(AddressStatus::RAW_CANCELLED);
+        $data['pending'] = $byStatus(array_merge(AddressStatus::RAW_PENDING, AddressStatus::RAW_IN_PROGRESS));
+        $data['logs'] = AddressVerification::with(['addressVerificationDetail', 'verification'])
+            ->where(['verification_id'=>$slug->id])->latest()->get();
         return view('admin.address.index', $data); 
     } 
 

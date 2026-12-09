@@ -14,6 +14,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['admin', '
     Route::get('/identities/{slug}/{verificationId}', [IdentityController::class, 'verificationReport'])->name('showIdentityReport');
     Route::get('/business/{slug}', [BusinessController::class, 'businessIndex'])->name('businessIndex');
     Route::get('/business/{slug}/{verificationId}', [BusinessController::class, 'businessDetails'])->name('showBusinessReport');
+    Route::get('/resend/webhook', [\App\Http\Controllers\UpdateVerificationStatus::class, 'resendWebhook'])->name('resendAddressWebhook');
     Route::get('/address/{slug}', [AdminAddressController::class, 'AddressIndex'])->name('addressIndex');
     Route::get('/address/details/{id}', [AdminAddressController::class, 'AddressDetails'])->name('details');
 

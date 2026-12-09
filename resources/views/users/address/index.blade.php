@@ -301,7 +301,7 @@
                                  <div class="row d-flex justify-content-center align-items-center">
                                      <div class="col">
                                          <p class="acl-stat-label">Verifications in Progress</p>
-                                         <h3 class="acl-stat-value">{{$IN_PROGRESS??''}}</h3>
+                                         <h3 class="acl-stat-value">{{$IN_PROGRESS??0}}</h3>
                                      </div>
                                      <div class="col-auto align-self-center">
                                          <div class="acl-stat-icon">
@@ -444,19 +444,17 @@
                              </td>
                              <td>{{$transaction->service_reference}}</td>
                              <td>
-                                 @if($transaction->addressVerificationDetail()->exists())
+                                 @if($transaction->addressVerificationDetail->isNotEmpty())
                                  @php
                                  $details = $transaction->addressVerificationDetail;
                                  $total = $details->count();
-                                 $completed = $details->where('status', 'COMPLETED')->count();
-                                 @endphp 
-
-                                 @if($completed > 0)
-                                 <span class="badge badge-soft-success">{{ $completed }}/{{ $total }} Completed</span>
-                                 @elseif($transaction->addressVerificationDetail->first()->status == 'IN_PROGRESS')
-                                 <span class="badge badge-soft-info"> Verification in Progress</span>
-                                 @else
-                                 <span class="badge badge-soft-primary">{{$transaction->addressVerificationDetail->first()->status}}</span>
+                                 $completed = $details->filter(fn ($d) => in_array($d->status_display['state'], [\App\Support\AddressStatus::VERIFIED, \App\Support\AddressStatus::NOT_VERIFIED]))->count();
+                                 // Badge reflects the most recent request for this candidate.
+                                 $display = $transaction->status_display;
+                                 @endphp
+                                 <span class="badge badge-soft-{{ $display['color'] }}">{{ $display['label'] }}</span>
+                                 @if($total > 1)
+                                 <small class="d-block text-muted mt-1">{{ $completed }}/{{ $total }} requests completed</small>
                                  @endif
                                  @else
                                  <span class="badge badge-soft-secondary">No verification Request Yet</span>
@@ -491,7 +489,7 @@
                                      </a>
                                      <div class="dropdown-menu dropdown-menu-right" aria-labelledby="seeMore" style="">
                                         
-                                         @if($transaction->addressVerificationDetail()->exists())
+                                         @if($transaction->addressVerificationDetail->isNotEmpty())
                                          <a class="dropdown-item" href="{{route('ViewCandidateAddresses', $transaction->hashid)}}">
                                              <i data-feather="eye" class="icon-xs me-1"></i> View Verifications
                                          </a>

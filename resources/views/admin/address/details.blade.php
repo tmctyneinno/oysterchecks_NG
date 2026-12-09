@@ -31,21 +31,15 @@
                     <div class="row ">
                         <div class="col-12">
                             <div class="card">
-                                    @if($addressVerification->status == "pending")
-                                        <div class="card-header p-2  bg-warning ">
-                                            <h5>{{ucfirst($addressVerification->status)}}</h5>
-                                        </div>
-                                   
-                                    @elseif($addressVerification->status == "completed")
-                                        <div class="card-header p-2  bg-success ">
-                                            <h5>{{ucfirst($addressVerification->status)}}</h5>
-                                        </div>
-                                    @elseif($addressVerification->status == "failed")
-                                        <div class="card-header p-2  bg-danger ">
-                                            <h5>{{ucfirst($addressVerification->status)}}</h5>
-                                        </div>
-                                    @endif
-                               
+                                    @php
+                                        $display = $addressVerification->status_display;
+                                        // Keep the original Bootstrap header colours (pending used bg-warning).
+                                        $headerBg = ['purple' => 'warning'][$display['color']] ?? $display['color'];
+                                    @endphp
+                                    <div class="card-header p-2 bg-{{ $headerBg }}">
+                                        <h5>{{ $display['label'] }}</h5>
+                                    </div>
+
                                 <div class="card-body">
                                     <div class="row">
                                         <div class="col-12">
@@ -77,7 +71,7 @@
                                                 </div>
                                                 <div class="col-12 col-md-4 d-flex py-4 px-4 border-bottom">
                                                     <div class="m-0 font-14 me-3 text-muted col-4">Status :</div>
-                                                    <div class="font-14 col-8">{{ $addressVerificationDetail->status ?? 'N/A' }}</div>
+                                                    <div class="font-14 col-8">{{ $addressVerificationDetail ? $addressVerificationDetail->status_display['label'] : 'N/A' }}</div>
                                                 </div>
                                                 <div class="col-12 col-md-4 d-flex py-4 px-4 border-bottom">
                                                     <div class="m-0 font-14 me-3 text-muted col-4">Created date :</div>
@@ -89,7 +83,8 @@
                                                     @foreach ($images as $image)
                                                         <div>
                                                             <div class="col-lg-12 text-left align-self-left">
-                                                                <img src="{{ $image['filePath'] }}" alt="Image from Source" class="img-fluid" style="width: 300px; height: auto;"/>
+                                                                {{-- Legacy rows: [{filePath: url}]; QoreID rows: {photo1: url, ...} --}}
+                                                                <img src="{{ is_array($image) ? ($image['filePath'] ?? '') : $image }}" alt="Image from Source" class="img-fluid" style="width: 300px; height: auto;"/>
                                                             </div>
                                                             
                                                         </div>
@@ -106,27 +101,16 @@
                         </div>
                         <div class="col-12">
                             <div class="card">
-                                    @if($addressVerification->status == "pending")
-                                        <div class="card-header p-2  " style="background-color: #E7EBFB; color:#3A61F8">
-                                            <h5>{{ucfirst($addressVerification->status)}}</h5>
-                                        </div>
-                                   
-                                    @elseif($addressVerification->status == "completed")
-                                        <div class="card-header p-2 " style="background-color: #E7EBFB; color:#3A61F8">
-                                            <h5>{{ucfirst($addressVerification->status)}}</h5>
-                                        </div>
-                                    @elseif($addressVerification->status == "failed")
-                                        <div class="card-header p-2" style="background-color: #E7EBFB; color:#3A61F8">
-                                            <h5>{{ucfirst($addressVerification->status)}}</h5>
-                                        </div>
-                                    @endif
-                               
+                                    <div class="card-header p-2" style="background-color: #E7EBFB; color:#3A61F8">
+                                        <h5>{{ $addressVerification->status_display['label'] }}</h5>
+                                    </div>
+
                                 <div class="card-body">
                     
                                     <div class="row">
                                        
                                         <div class="col-12">
-                                            @if(!empty(trim($addressVerification->image)))
+                                            @if(!empty(trim($addressVerification->image ?? '')))
                                                 <img src="{{ ($addressVerification->image) }}" alt="Image from Source" class="rounded-circle" style="width: 200px; height: 200px; object-fit: cover;" />
                                             @else
                                                 <p>No images available.</p>

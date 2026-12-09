@@ -382,25 +382,7 @@
                             </td>
                             <td>{{$verifications->reference_id}}</td>
                             <td>
-                                @if($verifications->status == 'pending')
-                                <span class="badge badge-soft-warning">PENDING</span>
-                                @elseif(strtolower($verifications->status) == 'completed' && strtolower($verifications->task_status) == 'verified')
-                                <span class="badge badge-soft-success">COMPLETED & VERIFIED</span>
-                                @elseif(strtolower($verifications->status) == 'completed' && strtolower($verifications->task_status) == 'completed')
-                                <span class="badge badge-soft-success">COMPLETED & VERIFIED</span>
-                                @elseif($verifications->status == 'awaiting_reschedule' || strtolower($verifications->status) == 'in_progress' )
-                                <span class="badge badge-soft-dark">
-                                    {{strtoupper(str_replace('_', ' ', $verifications->status))}}
-                                </span>
-                                @elseif(strtolower($verifications->status) == 'completed' && strtolower($verifications->task_status) != 'verified')
-                                <span class="badge badge-soft-purple">COMPLETED NOT VERIFIED</span>
-                                @elseif(strtolower($verifications->status) == 'invalid_address')
-                                <span class="badge badge-soft-danger"> INVALID ADDRESS</span>
-                                @elseif(strtolower($verifications->status) == 'wrong_address')
-                                <span class="badge badge-soft-danger"> WRONG ADDRESS</span>
-                                @else
-                                <span class="badge badge-soft-danger"> {{$verifications->status}}</span>
-                                @endif
+                                <span class="badge badge-soft-{{ $verifications->status_display['color'] }}">{{ $verifications->status_display['label'] }}</span>
                             </td>
                             <td>
                                 @if($verifications->type =='guarantor') Guarantor Address @elseif($verifications->type == 'business') Business Address

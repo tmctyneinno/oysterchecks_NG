@@ -24,6 +24,7 @@ use App\Traits\sandbox;
 use App\Models\Wallet;
 use App\Services\Base;
 use App\Services\verifyMeAddress;
+use App\Support\AddressStatus;
 use Illuminate\Support\Facades\File;
 use Vinkla\Hashids\Facades\Hashids;
 
@@ -32,13 +33,11 @@ class AddressController extends Controller
   use GenerateRef;
   use generateHeaderReports;
   use sandbox;
-  private $token;
   public function __construct(
     public readonly verifyMeAddress $verifyMeAddress,
     public readonly Base $base
   )
   {
-    $this->token = "eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICIzaVgtaEFrS3RmNUlsYWhRcElrNWwwbFBRVlNmVnpBdG9WVWQ4UXZ1OHJFIn0.eyJleHAiOjE3NDE4ODQ1MjgsImlhdCI6MTc0MTg3NzMyOCwianRpIjoiNjcwZWQ0MTYtM2RkOS00NWM2LWE5ZGUtZWJhNDcyZjc1NTYwIiwiaXNzIjoiaHR0cHM6Ly9hdXRoLnFvcmVpZC5jb20vYXV0aC9yZWFsbXMvcW9yZWlkIiwiYXVkIjpbInFvcmVpZGFwaSIsImFjY291bnQiXSwic3ViIjoiNWFiNTZhZjAtNzM2OC00MzMzLTk0ZDUtMzVkNzNlZTE0YTA5IiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiNDFLQ0xXN09VTDkxQk41MDJWT0wiLCJhY3IiOiIxIiwicmVhbG1fYWNjZXNzIjp7InJvbGVzIjpbIm9mZmxpbmVfYWNjZXNzIiwidW1hX2F1dGhvcml6YXRpb24iLCJkZWZhdWx0LXJvbGVzLXFvcmVpZCJdfSwicmVzb3VyY2VfYWNjZXNzIjp7InFvcmVpZGFwaSI6eyJyb2xlcyI6WyJ2ZXJpZnlfdmVyaWZpbmRfNGRfc3ViIiwidmVyaWZ5X2J1c2luZXNzX2FkZHJlc3Nfc3ViIiwidmVyaWZ5X25pbl9zdWIiLCJ2ZXJpZnlfaW5kaXZpZHVhbF9hZGRyZXNzX3N1YiIsInZlcmlmeV9ndWFyYW50b3Jfc3ViIl19LCJhY2NvdW50Ijp7InJvbGVzIjpbIm1hbmFnZS1hY2NvdW50IiwibWFuYWdlLWFjY291bnQtbGlua3MiLCJ2aWV3LXByb2ZpbGUiXX19LCJzY29wZSI6InByb2ZpbGUgZW1haWwiLCJlbnZpcm9ubWVudCI6InNhbmRib3giLCJjbGllbnRIb3N0IjoiMTkyLjE2OC4yMTYuMTQxIiwiY2xpZW50SWQiOiI0MUtDTFc3T1VMOTFCTjUwMlZPTCIsIm9yZ2FuaXNhdGlvbklkIjoxMDIzNjksImVtYWlsX3ZlcmlmaWVkIjpmYWxzZSwicHJlZmVycmVkX3VzZXJuYW1lIjoic2VydmljZS1hY2NvdW50LTQxa2NsdzdvdWw5MWJuNTAydm9sIiwiYXBwbGljYXRpb25JZCI6MjM4NDAsImNsaWVudEFkZHJlc3MiOiIxOTIuMTY4LjIxNi4xNDEifQ.ldXlz54yCzc6fIa3nE3V_ls76WHsXUfTIKNHuiOKo3_2c3Zt8QGH3ykxWNHoD3g5WYzdRr-odydKJJ70HyJ2yEYq39dnQpykVlOU96Yb05N9zlhJ1EazIT4eY3N4JPh94-MS1kYzQ5jo6vtBWrFp153AiCwXUcuUOln9Xup6qBjlMJvJHLPLg7Grkyg8GKAkmaJ7ui-gJPYfx87jZkcp_WAp9rAd7_74H38HJZbUmdpKfywh0QcDkSLxgBsl7xfGhU5xAdBp3LhNKtro0ZR6XJadnjHzKjbYAJpIpWKtkLeYj1qishgFAhx_UWehymrg6yT39juFzxW09IhcaUuASw";
     // return $this->middleware('clients');
   }
   
@@ -126,18 +125,28 @@ class AddressController extends Controller
   public function ViewCandidateAddresses($verification_id){
 
 
-    $id = Hashids::connection('verify')->decode($verification_id)[0];
-    $verification = AddressVerificationDetail::where('address_verification_id', $id)->get();
+    $id = Hashids::connection('verify')->decode($verification_id)[0] ?? null;
+    // Only the client who owns the candidate may view it.
+    $candidate = AddressVerification::where('id', $id)->where('user_id', auth()->id())->firstOrFail();
+
+    $verification = AddressVerificationDetail::where('address_verification_id', $candidate->id)->get();
+    if ($verification->isEmpty()) {
+      abort(404);
+    }
+
+    // Status groups computed before `candidate` is overwritten below.
+    $states = $verification->mapWithKeys(fn ($v) => [$v->id => $v->status_display['state']]);
+    $data['verified'] = $verification->filter(fn ($v) => $states[$v->id] === AddressStatus::VERIFIED);
+    // "Pending Address" card: everything still open (pending, in progress, awaiting reschedule).
+    $data['not_verified'] = $verification->filter(fn ($v) => in_array($states[$v->id], [AddressStatus::PENDING, AddressStatus::IN_PROGRESS]));
+
     foreach($verification as $verify)
     {
       $verify->hashid = encodeId($verify->id);
       $verify->candidate =  empty($verify->guarantor)? json_decode($verify->candidate) :json_decode($verify->guarantor) ;
     }
-    
-    // dd(decrypt($verification_id));
-    $data['candidate'] =  $verification[0]->addressVerification->first_name . $verification[0]->addressVerification->last_name;
-    $data['verified'] = AddressVerificationDetail::where(['address_verification_id' => $id, 'status' => 'completed'])->get();
-    $data['not_verified']  = AddressVerificationDetail::where(['address_verification_id' => $id, 'status' => 'pending'])->get();
+
+    $data['candidate'] =  $candidate->first_name . $candidate->last_name;
     $data['verification'] = $verification;
 
     // dd($data['verification']);
@@ -162,7 +171,10 @@ class AddressController extends Controller
     $slug = Verification::where('slug', $slug)->first();
     
    $addressId = decodeId($addressId);
-    $address_verification = AddressVerificationDetail::where(['id' => $addressId])->first();
+    // Only the client who owns the request may view its report.
+    $address_verification = AddressVerificationDetail::where(['id' => $addressId])
+      ->whereHas('addressVerification', fn ($q) => $q->where('user_id', auth()->id()))
+      ->firstOrFail();
     $address_verification->candidate = json_decode($address_verification->candidate,true);
     if ($address_verification->business != null) $address_verification->business = json_decode($address_verification->business);
     if ($address_verification->guarantor != null) $address_verification->guarantor = json_decode($address_verification->guarantor, true);

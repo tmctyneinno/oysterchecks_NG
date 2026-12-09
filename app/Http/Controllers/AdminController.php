@@ -5,6 +5,8 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\AddressVerification;
+use App\Support\AddressStatus;
+use Illuminate\Support\Facades\DB;
 use App\Traits\GenerateRef;
 use App\Models\ActivityLog;
 use App\Models\CandidateVerification;
@@ -380,9 +382,15 @@ class AdminController extends Controller
         $cacSuccess = CacVerification::where('status', 'found')->count();
         $tinSuccess = TinVerification::where('status', 'found')->count();
 
-        $addressIndividualSucsess = AddressVerification::where(['slug'=>'individual-address', 'status'=>'completed'])->count();
-        $addressReferenceSucsess = AddressVerification::where(['slug' => 'reference-address', 'status'=>'completed'])->count();
-        $addressBusinessSucsess = AddressVerification::where(['slug' => 'business-address', 'status'=>'completed'])->count();
+        // Address statuses are stored in mixed case (legacy "completed" / QoreID "COMPLETED", "IN_PROGRESS", "CANCELLED").
+        $addressCount = fn (string $slug, array $statuses) => AddressVerification::where('slug', $slug)
+            ->whereIn(DB::raw('UPPER(status)'), $statuses)->count();
+        $addressDone = array_merge(AddressStatus::RAW_COMPLETED, AddressStatus::RAW_LEGACY_NOT_VERIFIED);
+        $addressOpen = array_merge(AddressStatus::RAW_PENDING, AddressStatus::RAW_IN_PROGRESS);
+
+        $addressIndividualSucsess = $addressCount('individual-address', $addressDone);
+        $addressReferenceSucsess = $addressCount('reference-address', $addressDone);
+        $addressBusinessSucsess = $addressCount('business-address', $addressDone);
         //Pending
         $PepSactionPending = PepSactionVerification::where('status', ['not_cleared'])->count();
         $candidatePending = CandidateVerification::where('status', 'pending')->count();
@@ -398,9 +406,9 @@ class AdminController extends Controller
         $cacPending = CacVerification::where('status', 'pending')->count();
         $tinPending = TinVerification::where('status', 'pending')->count();
 
-        $addressIndividualPending = AddressVerification::where(['slug'=>'individual-address', 'status'=>'pending'])->count();
-        $addressReferencePending = AddressVerification::where(['slug' => 'reference-address', 'status'=>'pending'])->count();
-        $addressBusinessPending = AddressVerification::where(['slug' => 'business-address', 'status'=>'pending'])->count();
+        $addressIndividualPending = $addressCount('individual-address', $addressOpen);
+        $addressReferencePending = $addressCount('reference-address', $addressOpen);
+        $addressBusinessPending = $addressCount('business-address', $addressOpen);
        
         //Failed
         $PepSactionFailed = PepSactionVerification::where('status', ['review_required'])->count();
@@ -417,9 +425,9 @@ class AdminController extends Controller
         $cacFailed = CacVerification::where('status', 'not_found')->count();
         $tinFailed = TinVerification::where('status', 'not_found')->count();
 
-        $addressIndividualFailed = AddressVerification::where(['slug'=>'individual-address', 'status'=>'failed'])->count();
-        $addressReferenceFailed = AddressVerification::where(['slug' => 'reference-address', 'status'=>'failed'])->count();
-        $addressBusinessFailed = AddressVerification::where(['slug' => 'business-address', 'status'=>'failed'])->count();
+        $addressIndividualFailed = $addressCount('individual-address', AddressStatus::RAW_CANCELLED);
+        $addressReferenceFailed = $addressCount('reference-address', AddressStatus::RAW_CANCELLED);
+        $addressBusinessFailed = $addressCount('business-address', AddressStatus::RAW_CANCELLED);
        
 
         //TotalSuccess

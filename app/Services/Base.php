@@ -2,7 +2,8 @@
 
 namespace App\Services;
 use GuzzleHttp\Client;
-class Base 
+use Illuminate\Support\Facades\Cache;
+class Base
 {
 
 
@@ -25,6 +26,17 @@ class Base
     }
 
 
+
+    /**
+     * QoreID access token shared across requests/queued jobs. Tokens live ~2h;
+     * cache for less so a job never picks up one that expires mid-flight.
+     */
+    public function cachedAccessToken(): string
+    {
+        return Cache::remember('qoreid_access_token', now()->addMinutes(50), function () {
+            return $this->generateToken()['accessToken'];
+        });
+    }
 
     public function generateToken()
     {

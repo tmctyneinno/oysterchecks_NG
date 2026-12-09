@@ -6,6 +6,7 @@ use App\Jobs\ResendAddressWebhookJob;
 use App\Models\AddressVerificationDetail;
 use App\Services\Base;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class UpdateVerificationStatus extends Controller
 {
@@ -47,14 +48,9 @@ class UpdateVerificationStatus extends Controller
 
     public function resendWebhook()
     {
-        $token = $this->base->generateToken()['accessToken'];
+        // Only records still waiting on a result; finished ones don't need a resend.
+        $count = ResendAddressWebhookJob::dispatchForOpenVerifications();
 
-        AddressVerificationDetail::select('id', 'reference_id')->chunkById(100, function ($addresses) use ($token) {
-            foreach ($addresses as $address) {
-                ResendAddressWebhookJob::dispatch($address->reference_id, $token);
-            }
-        });
-
-        return back()->with('message', 'Webhook resend has been queued for all address verifications.');
+        return back()->with('message', "Webhook resend has been queued for {$count} in-progress address verification(s).");
     }
 }

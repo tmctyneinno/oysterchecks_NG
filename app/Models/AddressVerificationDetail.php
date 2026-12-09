@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Support\AddressStatus;
 
 class AddressVerificationDetail extends Model
 {
@@ -79,5 +80,11 @@ class AddressVerificationDetail extends Model
     public function addressVerification()
     {
         return $this->belongsTo(AddressVerification::class, 'address_verification_id');
+    }
+
+    /** Display info (state, label, color, icon, message); see App\Support\AddressStatus. */
+    public function getStatusDisplayAttribute(): array
+    {
+        return AddressStatus::present($this->status, $this->task_status);
     }
 }
